@@ -27,3 +27,21 @@ Copy was fact-checked against the live store on 26 Nov 2026 (`ets-copy-review`, 
 re-check before a post goes out after any price change. Tiles tagged `box-units` are quoted per 1.44 m² box with the
 per m² figure in the caption. Canva's AI design generator is off for this team, so templates were built by hand.
 An earlier navy "price tile" version (Canva `DAHb-EoYTeM`) was rejected by the owner and is not used.
+
+## Scheduled in Metricool (30 Nov 2026, owner: "schedule all to go through metricool")
+
+94 posts booked to auto-publish, brand 7234377, all returned PENDING. The list is `metricool-queue.json`.
+
+| What | When | Networks |
+| --- | --- | --- |
+| 30 feed posts (14 are carousels) | 6:30 pm daily, 30 Nov – 26 Dec | Instagram + Facebook |
+| 30 Stories | 7:30 pm daily | Instagram + Facebook |
+| 30 Google Business posts | 6:35 pm daily | Google Business Profile |
+| 4 Reels | 4:30 pm on 1, 6, 13, 20 Dec | Instagram + Facebook |
+
+The session ran on 30 Nov, so the posts dated 27–29 Nov (Felli bath, Milano 1500, Terrazzo Lumina) went to 12:15 pm
+(feed), 12:20 pm (Google) and 1:15 pm (Story) on 1, 2 and 3 Dec, and the first Reel moved from 29 Nov to 1 Dec.
+The Aria basin post (20 Dec) is a single image: its extra store photos are .webp, which Instagram does not take.
+Media is hosted on Shopify Files as `ets-dec26-feed-NN.png`, `ets-dec26-story-NN.png` and `ets-dec26-reel-*.mp4`
+(created with `fileCreate` from the pushed files); Metricool keeps its own copy. Prices were re-checked against the
+live store on 30 Nov before booking. Not added to Google Calendar (the owner asked for Metricool only).
