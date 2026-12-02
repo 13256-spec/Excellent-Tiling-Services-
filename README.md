@@ -90,6 +90,18 @@ shows as plain stacked panels; if the video cannot load it fades between the sta
   when it is the first section on the page. Preview:
   `https://excellenttilingservices.com/pages/tiling-services?preview_theme_id=145836933183`. To go live: Online Store ->
   Themes -> "ETS 2026 – Services page (draft)" -> Publish.
+- **Same draft (145836933183), later on 2 Dec: `/collections` rebuilt and the services page trimmed.**
+  `/collections` was broken on desktop (one narrow column of cards about 25 screens long, with empty "On sale" boxes). New
+  section `sections/ets-departments.liquid` replaces `ets-page-hero` + `ets-directory` in `templates/list-collections.json`: a
+  very large "All departments" headline, then one numbered row per menu group of `main-menu-2026-v3` (large serif name linking
+  to the department, sub-links as plain text with product counts, empty collections skipped). On wide screens a tall photo is
+  pinned on the right and crossfades to the department crossing the middle of the screen (IntersectionObserver; hover and
+  focus also switch it); on phones each department shows its photo as a banner. Photos are one "Department photo" block per
+  department in menu order: six new Higgsfield stills (`ets-dept-tiles|vanities|tapware|baths|mirrors|adhesives.jpg`, jobs
+  cc0498ba, 1abbd67a, 166b405e, 7c93c142, 00fedbcf, 301e5ce4) plus the tools and golden bathroom stills. They are illustrations.
+  On the owner's instruction `/pages/tiling-services` now ends after the steps: the supply + install split, trust strip and FAQ
+  were removed from the template, and a new story-section setting "Quiet footer on this page" hides the footer's quote line,
+  newsletter and Recently viewed there. Preview: `https://excellenttilingservices.com/collections?preview_theme_id=145836933183`.
 
 ## Product page tidy: mosaics per sheet, "Why shop with us" removed, FAQ + warranty merged (16–17 Nov 2026, draft theme, waiting to be published)
 
