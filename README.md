@@ -102,6 +102,13 @@ shows as plain stacked panels; if the video cannot load it fades between the sta
   On the owner's instruction `/pages/tiling-services` now ends after the steps: the supply + install split, trust strip and FAQ
   were removed from the template, and a new story-section setting "Quiet footer on this page" hides the footer's quote line,
   newsletter and Recently viewed there. Preview: `https://excellenttilingservices.com/collections?preview_theme_id=145836933183`.
+- **Same draft: a second bathroom build for variety (owner's request).** The services page now uses a different room from the
+  home page: charcoal Time Stone tile, black PALCO tapware, walnut CLARK vanity, round mirror, freestanding bath, fluted shower
+  screen (Higgsfield stills 5577f8d7 finished, 6a695b4c bare, tall 2f28e16f and 7596d0c6; Seedance 2.5 clips 9dbf8701 wide and
+  b6ac6051 tall, 8 s, 1080p, bare to finished in one clip). Encoded with a keyframe every 3 frames and, unlike the first build,
+  kept in the repo: `theme/assets/ets-bathroom-build2-wide.mp4` (7.8 MB) and `-tall.mp4` (4.2 MB). Files images:
+  `ets-bathroom-build2-1-bare.jpg`, `ets-bathroom-build2-2-finished.jpg`. New story-section setting "The picture is dark"
+  switches the words to white. About 95 Higgsfield credits were left afterwards.
 
 ## Product page tidy: mosaics per sheet, "Why shop with us" removed, FAQ + warranty merged (16–17 Nov 2026, draft theme, waiting to be published)
 
