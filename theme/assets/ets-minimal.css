@@ -1,0 +1,78 @@
+/* ETS minimal look (2 Dec 2026): menu drawer, product row and footer in the paper / ink / brass style of the story panels.
+   Loaded by sections/ets-scroll-story.liquid when "Hide the big menu on this page" is on, so for now only the home page.
+   Restyles the existing markup of ets-header (drawer), ets-product-tabs and ets-footer; no markup is changed.
+   To use it site-wide later, load it from layout/theme.liquid instead. */
+
+/* ---------- Menu: full-screen paper sheet, big numbered serif links, one photo ---------- */
+html body .ets-drawer__panel { width: 100vw; max-width: none; background: var(--ets-bg, #f6f4ef); color: #15213a; box-shadow: none; }
+html body .ets-drawer__top { padding: 16px var(--ets-gutter); border: 0; background: transparent; }
+html body .ets-drawer__body { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr); grid-template-areas: "nav photo" "foot foot" "contact contact";
+  column-gap: clamp(32px, 6vw, 96px); align-content: start; width: 100%; max-width: var(--ets-max, 1360px); margin-inline: auto; padding: 4px var(--ets-gutter) 28px; }
+html body .ets-dnav { grid-area: nav; counter-reset: ets-m; list-style: none; margin: 0; padding: 0; }
+html body .ets-dnav > li { counter-increment: ets-m; border: 0; border-bottom: 1px solid rgba(21, 33, 58, .14); }
+html body .ets-dnav > li > details > summary, html body .ets-dnav > li > a { display: flex; align-items: baseline; gap: clamp(16px, 2vw, 28px); padding: 10px 0; min-height: 0;
+  font: 400 clamp(26px, 3.1vw, 40px)/1.12 var(--ets-serif); letter-spacing: -.01em; color: #15213a; text-decoration: none; cursor: pointer; list-style: none; background: none; }
+html body .ets-dnav > li > details > summary::-webkit-details-marker { display: none; }
+html body .ets-dnav > li > details > summary::before, html body .ets-dnav > li > a::before { content: counter(ets-m, decimal-leading-zero); min-width: 22px;
+  font: 600 12px/1 var(--ets-sans); letter-spacing: .12em; color: #9c7744; }
+html body .ets-dnav > li svg { margin-left: auto; align-self: center; width: 16px; height: 16px; opacity: .45; }
+html body .ets-dnav > li > details > summary:hover, html body .ets-dnav > li > a:hover { color: #9c7744; }
+html body .ets-dnav__sub { display: flex; flex-wrap: wrap; gap: 4px 22px; padding: 0 0 16px calc(22px + clamp(16px, 2vw, 28px)); background: none; border: 0; }
+html body .ets-dnav__sub a { padding: 0; font: 500 14px/1.9 var(--ets-sans); color: #3a4556; text-decoration: none; }
+html body .ets-dnav__sub a:hover { color: #15213a; text-decoration: underline; text-underline-offset: 4px; }
+html body .ets-drawer__body::after { content: ""; grid-area: photo; position: sticky; top: 8px; align-self: start; height: min(68vh, 620px); border-radius: 3px;
+  background: #e9e3d6 var(--ets-menu-img, none) center / cover no-repeat; }
+html body .ets-drawer__foot { grid-area: foot; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; margin: 28px 0 0; padding: 0; border: 0; background: none; }
+html body .ets-drawer__foot .ets-btn { width: auto; min-height: 48px; padding: 0 24px; border-radius: 999px; background: #15213a; color: #fff; box-shadow: none; font: 700 14.5px/1 var(--ets-sans); }
+html body .ets-drawer__foot .ets-btn--ghost { padding: 0; min-height: 0; border-radius: 0; background: none; color: #15213a; text-decoration: underline; text-underline-offset: 5px; }
+html body .ets-drawer__foot .ets-btn__dot { display: none; }
+html body .ets-drawer__contact { grid-area: contact; margin: 22px 0 0; padding: 16px 0 0; border: 0; border-top: 1px solid rgba(21, 33, 58, .14); border-radius: 0; background: none;
+  font: 600 11.5px/2 var(--ets-sans); letter-spacing: .12em; text-transform: uppercase; color: #3a4556; }
+html body .ets-drawer__contact br { display: none; }
+html body .ets-drawer__contact a, html body .ets-drawer__contact .ets-small { margin-right: 26px; font: inherit; letter-spacing: inherit; color: #15213a; text-decoration: none; }
+@media (max-width: 899px) {
+  html body .ets-drawer__body { grid-template-columns: minmax(0, 1fr); grid-template-areas: "nav" "foot" "contact"; }
+  html body .ets-drawer__body::after { display: none; }
+  html body .ets-dnav > li > details > summary, html body .ets-dnav > li > a { font-size: clamp(25px, 7vw, 32px); padding: 9px 0; }
+  html body .ets-drawer__contact a, html body .ets-drawer__contact .ets-small { display: block; margin: 0; }
+}
+
+/* ---------- Product row ("In the range"): paper, big serif title, text tabs, bare cards ---------- */
+html body main .ets-sec:has(.ets-tabs) { background: var(--ets-bg, #f6f4ef); padding-block: clamp(72px, 10vw, 136px); }
+html body main .ets-sec:has(.ets-tabs) .ets-h2 { margin: 0; font: 400 clamp(40px, 6vw, 92px)/.98 var(--ets-serif); letter-spacing: -.02em; color: #15213a; }
+html body main .ets-tabs { display: flex; flex-wrap: wrap; gap: 8px 30px; width: auto; margin: clamp(22px, 3vw, 36px) 0 clamp(24px, 3vw, 40px); padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+html body main .ets-tabs button { padding: 0 0 8px; border: 0; border-bottom: 1.5px solid transparent; border-radius: 0; background: none; box-shadow: none;
+  font: 500 15px/1.2 var(--ets-sans); color: #3a4556; }
+html body main .ets-tabs button[aria-selected="true"] { color: #15213a; border-bottom-color: #9c7744; background: none; }
+html body main .ets-sec:has(.ets-tabs) .ets-rail__nav button { background: none; border: 1px solid rgba(21, 33, 58, .2); box-shadow: none; color: #15213a; }
+html body main .ets-sec:has(.ets-tabs) .ets-card__media { border-radius: 2px; box-shadow: none; }
+html body main .ets-sec:has(.ets-tabs) .ets-card__title { margin-top: 14px; font: 500 15px/1.35 var(--ets-sans); letter-spacing: 0; color: #15213a; }
+html body main .ets-sec:has(.ets-tabs) .ets-card__price { font-size: 14px; font-weight: 500; color: #3a4556; }
+html body main .ets-sec:has(.ets-tabs) .ets-card__opts { display: none; }
+@media (min-width: 990px) { html body main .ets-sec:has(.ets-tabs) .ets-rail { gap: 28px; grid-auto-columns: calc(25% - 21px); } }
+
+/* ---------- Footer: same paper, one big line and one button, slim columns ---------- */
+html body footer .ets-ftr { background: var(--ets-bg, #f6f4ef); color: #15213a; border-top: 1px solid rgba(21, 33, 58, .14); }
+html body footer .ets-ftr :is(a, p, h2, h3, li, span, strong, small, label) { color: #15213a; }
+html body footer .ets-ftr__cta { align-items: flex-end; padding-block: clamp(56px, 8vw, 112px) clamp(36px, 5vw, 64px); border: 0; }
+html body footer .ets-ftr__cta .ets-eyebrow, html body footer .ets-ftr__cta .ets-btn--ghost, html body footer .ets-ftr .ets-btn__dot { display: none; }
+html body footer .ets-ftr__cta .ets-h2 { margin: 0; max-width: 14ch; font: 400 clamp(40px, 6vw, 92px)/.98 var(--ets-serif); letter-spacing: -.02em; }
+html body footer .ets-ftr__cta .ets-h2 em { font-style: italic; color: #9c7744; }
+html body footer .ets-ftr__cta .ets-btn { min-height: 52px; padding: 0 28px; border-radius: 999px; background: #15213a; color: #fff; box-shadow: none; font: 700 15px/1 var(--ets-sans); }
+html body footer .ets-ftr__cta .ets-btn:hover { background: #9c7744; }
+html body footer .ets-ftr__news { align-items: center; padding-block: 22px; border: 0; border-block: 1px solid rgba(21, 33, 58, .14); background: none; }
+html body footer .ets-ftr__news-title { margin: 0; font: 400 clamp(20px, 2vw, 26px)/1.2 var(--ets-serif); }
+html body footer .ets-ftr__news-title em { font-style: italic; color: #9c7744; }
+html body footer .ets-ftr__news > div > p { display: none; }
+html body footer .ets-news input[type="email"] { background: transparent; border: 1px solid rgba(21, 33, 58, .3); color: #15213a; box-shadow: none; }
+html body footer .ets-news input[type="email"]::placeholder { color: #6a6862; }
+html body footer .ets-news button { background: #15213a; color: #fff; }
+html body footer .ets-news :is(p, small) { color: #6a6862; }
+html body footer .ets-ftr__grid { padding-block: clamp(36px, 5vw, 64px); border: 0; }
+html body footer .ets-ftr__brand > p { display: none; }
+html body footer .ets-ftr__grid h3 { margin: 0 0 14px; font: 700 11.5px/1 var(--ets-sans); letter-spacing: .14em; text-transform: uppercase; color: #15213a; }
+html body footer .ets-ftr__grid :is(li a, p, div > a) { font-size: 14px; color: #3a4556; text-decoration: none; }
+html body footer .ets-ftr__grid a:hover { color: #15213a; text-decoration: underline; text-underline-offset: 4px; }
+html body footer .ets-ftr__social a { border-color: rgba(21, 33, 58, .25); background: none; color: #15213a; }
+html body footer .ets-ftr__base { padding-block: 18px; border-top: 1px solid rgba(21, 33, 58, .14); }
+html body footer .ets-ftr__base :is(span, a) { font-size: 12px; color: #6a6862; }
