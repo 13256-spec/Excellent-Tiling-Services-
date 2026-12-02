@@ -340,3 +340,10 @@ html.ets-search-open body #header-group .ets-search { top: 50%; left: calc(var(-
 :root { --ets-menu-img: url("https://cdn.shopify.com/s/files/1/0683/0292/9983/files/ets-bathroom-build-5-finished-golden.jpg?width=1200"); }
 /* Room after the last letter of the logo inside its pill (owner). !important: the home page section sets the pill padding inline. */
 html body #header-group .ets-hdr__brand { padding-right: 24px !important; }
+@media (max-width: 749px) {
+  /* phones: the logo pill keeps its full width and 16px after the last letter; the tools pill gives up the room */
+  html body #header-group .ets-hdr__brand { flex: 0 0 auto; padding-right: 16px !important; }
+  html body #header-group .ets-hdr__bar { gap: 6px; }
+  html body #header-group .ets-tools { flex: 0 1 auto; gap: 0; padding: 6px !important; }
+  html body #header-group .ets-tools .ets-tool, html body #header-group .ets-search-toggle { width: 38px; min-width: 0; height: 38px; padding: 0; }
+}
