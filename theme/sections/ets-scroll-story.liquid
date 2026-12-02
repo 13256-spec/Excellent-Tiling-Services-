@@ -14,15 +14,19 @@
     imagesrcset="{{ first.settings.image | image_url: width: 750 }} 750w, {{ first.settings.image | image_url: width: 1100 }} 1100w, {{ first.settings.image | image_url: width: 1500 }} 1500w, {{ first.settings.image | image_url: width: 1920 }} 1920w, {{ first.settings.image | image_url: width: 2400 }} 2400w"
     imagesizes="100vw">
 {%- endif -%}
-<section class="ets ets-ss" data-ets-ss style="--ss-n: {{ stages }}; --ss-len: {{ section.settings.length }};" aria-label="{{ section.settings.label | escape }}">
+<section class="ets ets-ss" data-ets-ss data-pan="{{ section.settings.mobile_pan | escape }}" style="--ss-n: {{ stages }}; --ss-len: {{ section.settings.length }};" aria-label="{{ section.settings.label | escape }}">
   <div class="ets-ss__pin">
-    {%- if section.settings.video != blank -%}
+    {%- if section.settings.video_asset != blank -%}
+      <div class="ets-ss__video" aria-hidden="true">
+        <video muted playsinline preload="auto" src="{{ section.settings.video_asset | asset_url }}"></video>
+      </div>
+    {%- elsif section.settings.video != blank -%}
       <div class="ets-ss__video" aria-hidden="true">
         {{ section.settings.video | video_tag: muted: true, playsinline: true, preload: 'auto', controls: false, poster: nil, image_size: '1920x' }}
       </div>
     {%- endif -%}
     {%- for block in section.blocks -%}
-      <div class="ets-ss__stage{% if forloop.first %} is-on{% endif %}" data-stage {{ block.shopify_attributes }}>
+      <div class="ets-ss__stage{% if forloop.first %} is-first is-on{% endif %}" data-stage {{ block.shopify_attributes }}>
         <div class="ets-ss__img">
           {%- if block.settings.image != blank -%}
             {%- if forloop.first -%}
@@ -65,7 +69,7 @@
   .ets-ss__img, .ets-ss__shade, .ets-ss__video { position: absolute; inset: 0; z-index: -1; }
   .ets-ss__img img, .ets-ss__img svg, .ets-ss__video video { width: 100%; height: 100%; object-fit: cover; display: block; }
   .ets-ss__video { display: none; }
-  .ets-ss__shade { background: linear-gradient(180deg, rgba(15, 26, 44, .30) 0%, rgba(15, 26, 44, 0) 30%, rgba(15, 26, 44, .30) 55%, rgba(15, 26, 44, .82) 100%); }
+  .ets-ss__shade { background: linear-gradient(180deg, rgba(15, 26, 44, .30) 0%, rgba(15, 26, 44, 0) 28%, rgba(15, 26, 44, .38) 52%, rgba(15, 26, 44, .88) 100%), linear-gradient(90deg, rgba(15, 26, 44, .45) 0%, rgba(15, 26, 44, 0) 55%); }
   .ets-ss__copy { position: relative; width: 100%; padding-block: clamp(120px, 20vh, 220px) clamp(40px, 7vh, 84px); }
   .ets-ss__title { margin: 0; max-width: 16ch; font: 800 clamp(34px, 4.8vw, 66px)/1.03 var(--ets-sans); letter-spacing: -.035em; color: #fff; text-wrap: balance; }
   .ets-ss__title em { font-style: normal; color: #e2cfa9; }
@@ -87,9 +91,9 @@
   .ets-ss.is-live .ets-ss__pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
   .ets-ss.is-live .ets-ss__stage { position: absolute; inset: 0; min-height: 0; isolation: auto; overflow: visible; pointer-events: none; }
   .ets-ss.is-live .ets-ss__img { z-index: 0; opacity: var(--o, 0); transform: scale(calc(1.08 - var(--o, 0) * .08)); will-change: opacity, transform; }
-  .ets-ss.is-live .ets-ss__stage:first-child .ets-ss__img { opacity: 1; }
+  .ets-ss.is-live .ets-ss__stage.is-first .ets-ss__img { opacity: 1; }
   .ets-ss.is-live .ets-ss__shade { z-index: 1; opacity: 0; }
-  .ets-ss.is-live .ets-ss__stage:first-child .ets-ss__shade { opacity: 1; }
+  .ets-ss.is-live .ets-ss__stage.is-first .ets-ss__shade { opacity: 1; }
   .ets-ss.is-live .ets-ss__copy { z-index: 2; opacity: 0; transform: translateY(18px); visibility: hidden;
     transition: opacity .18s var(--ets-ease-out), transform .18s var(--ets-ease-out), visibility 0s .18s; }
   .ets-ss.is-live .ets-ss__stage.is-on { pointer-events: auto; }
@@ -119,8 +123,16 @@
       video.pause();
       video.addEventListener('loadeddata', function () { root.classList.add('has-video'); draw(); }, { once: true });
       video.load();
+      var pr = video.play();                              // iPhones only load frames once play() has been called
+      if (pr && pr.then) pr.then(function () { video.pause(); }).catch(function () {});
     }
     function clamp(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+    // Phones crop a landscape clip to a narrow slice: "scroll%:x%" pairs say which part of the picture to show when.
+    var pan = (root.getAttribute('data-pan') || '').split(',').map(function (k) { return k.split(':').map(parseFloat); }).filter(function (k) { return k.length === 2 && !isNaN(k[0]) && !isNaN(k[1]); });
+    function panAt(pc) {
+      for (var i = 1; i < pan.length; i++) if (pc <= pan[i][0]) { var a = pan[i - 1], b = pan[i]; return a[1] + (b[1] - a[1]) * clamp((pc - a[0]) / ((b[0] - a[0]) || 1)); }
+      return pan.length ? pan[pan.length - 1][1] : 50;
+    }
     function draw() {
       ticking = false;
       var r = root.getBoundingClientRect(), span = r.height - innerHeight;
@@ -133,6 +145,7 @@
       var now = Math.min(n - 1, Math.round(t + .05));
       if (now !== on) { stages[on].classList.remove('is-on'); stages[now].classList.add('is-on'); on = now; }
       if (video && video.duration) { try { video.currentTime = p * (video.duration - .05); } catch (e) {} }
+      if (video && pan.length > 1) video.style.objectPosition = (innerWidth < innerHeight ? panAt(p * 100).toFixed(1) : 50) + '% 50%';
     }
     function req() { if (!ticking) { ticking = true; requestAnimationFrame(draw); } }
     document.addEventListener('scroll', req, { passive: true, capture: true });   // capture: on desktop the theme scrolls .page-wrapper, not the window
@@ -148,7 +161,9 @@
   "class": "ets-ss-section",
   "settings": [
     { "type": "text", "id": "label", "label": "Name read out by screen readers", "default": "How a bathroom comes together" },
+    { "type": "text", "id": "video_asset", "label": "Scroll video file in theme assets", "info": "File name of an MP4 in the theme's assets folder, saved with every frame a keyframe so it scrubs smoothly. Used before the video picker below." },
     { "type": "video", "id": "video", "label": "Scroll video (optional)", "info": "A short clip, 6 to 10 seconds, landscape. Scrolling plays it forwards and backwards. Leave empty to fade between the stage images." },
+    { "type": "text", "id": "mobile_pan", "label": "Phone view: where to look", "info": "A landscape video is cropped on phones. Pairs of scroll %:picture %, for example 0:50, 62:20, 100:50 looks at the middle, moves to the left side at 62% of the scroll, then back to the middle." },
     { "type": "range", "id": "length", "label": "Scroll distance per stage", "min": 50, "max": 150, "step": 10, "unit": "%", "default": 90, "info": "Percent of the screen height. Shorter gets visitors to the products sooner." }
   ],
   "blocks": [

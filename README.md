@@ -13,6 +13,29 @@ Third-party Section Store `ss-*` sections and the app-generated `product.store-w
 left out. Shopify is the source of truth: this repo does not deploy, so re-sync it after editing
 the theme in Shopify.
 
+## Scroll story home hero (2 Dec 2026, draft theme, waiting for the owner's review)
+
+The owner asked for a "flow through" premium home page like the scroll-built bathroom sites on Instagram, made with Higgsfield
+from products the store sells. Draft theme **"ETS 2026 – Scroll story home (draft)"** (id 145834770495, a copy of the live
+"Tiles per box" theme 145381228607) has a new section `sections/ets-scroll-story.liquid`: the picture stays pinned while the
+visitor scrolls, a video plays forwards and backwards with the scroll (bare room -> tiled -> shower, vanity, mirror, toilet),
+and four captions with shop buttons change on the way. Without JavaScript, with reduced motion, or in the theme editor it
+shows as plain stacked panels; if the video cannot load it fades between the stage images.
+- Footage (Higgsfield, about 250 of 1,210 credits): three stills from GPT Image 2.6 using the store photos of Time Stone Sand
+  tile, Chloe Twin Rail Shower, ZOE 600 LED arch mirror, PALCO wall spout & mixer and CLARK 900 oak vanity as references
+  (jobs 1f0a233b finished, fef0a73b bare, d1fe418d tiled), then two 6 s Seedance 2.5 clips between them (jobs 0f3393ed,
+  798ca1d8). Joined with ffmpeg to 12 s, 1600x900, every frame a keyframe (`-g 1`, needed for smooth scrubbing), 5.4 MB,
+  stored as theme asset `assets/ets-bathroom-build.mp4` (not in this repo). Shopify-hosted video is re-encoded and would
+  stutter, hence the theme asset. Stage images in Files: `ets-bathroom-build-1-bare.jpeg`, `-2-tiled.jpeg`, `-4-finished.jpeg`.
+- It is an illustration: the products are drawn by the image model from our photos, so the owner should check they look right.
+- Not on the real home page yet. It is on an extra template `templates/index.scroll.json` (scroll story, trust strip, product
+  tabs), so the draft's own home page is still identical to live. Preview:
+  `https://excellenttilingservices.com/?view=scroll&preview_theme_id=145834770495`.
+- Theme quirk found: at 990px and wider the theme scrolls `.page-wrapper`, not the window, so scroll listeners must use capture.
+- Checked in a headless browser at 1440 and 390 wide: no Liquid or script errors, video loads and follows the scroll, captions
+  and buttons change, phone view pans to the shower (`mobile_pan` setting). Not yet checked on a real iPhone.
+- Next, if the owner likes it: put the section first in `templates/index.json` in place of `ets-hero-full`, then publish.
+
 ## Product page tidy: mosaics per sheet, "Why shop with us" removed, FAQ + warranty merged (16–17 Nov 2026, draft theme, waiting to be published)
 
 The 8 Eternity natural stone mosaics (tag `Mosaic`, type Tile, $20.10 each) are priced and sold per sheet in Shopify, but
