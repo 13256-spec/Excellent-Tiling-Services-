@@ -147,3 +147,49 @@ html body main .ets-service__body .ets-link { grid-column: 3; grid-row: 1 / span
   html body main .ets-service__body { grid-template-columns: minmax(0, 1fr); }
   html body main .ets-service__body ul, html body main .ets-service__body .ets-link { grid-column: 1; grid-row: auto; }
 }
+
+/* ---------- Shopping screens (collection, search, product, cart): paper, glass panels, glass controls ---------- */
+:root { --ets-glass-panel: rgba(255, 255, 255, .5); --ets-glass-panel-edge: inset 0 1px 0 rgba(255, 255, 255, .9), inset 0 0 0 1px rgba(255, 255, 255, .6), 0 18px 44px -26px rgba(21, 33, 58, .35); }
+html body main .shopify-section > .section-background, html body main cart-items-component > .section-background { background-color: var(--ets-bg, #f6f4ef) !important; }
+
+/* Collection and search heading */
+html body main .ets-phero { padding-block: clamp(28px, 4vw, 56px) clamp(20px, 3vw, 36px); min-height: 0; }
+html body main .ets-phero .ets-display { margin: 0; font: 400 clamp(48px, 7vw, 108px)/.94 var(--ets-serif); letter-spacing: -.03em; color: #15213a; }
+html body main .ets-phero .ets-display em { font-style: italic; color: inherit; }
+html body main .ets-phero .ets-lede { max-width: 58ch; font-size: 15px; line-height: 1.6; color: #3a4556; }
+/* Brand / range chips: glass pills, the current one in dark glass */
+html body .ets-chip { min-height: 40px; padding: 0 16px; border: 0; background: var(--ets-glass-light); -webkit-backdrop-filter: var(--ets-glass-blur); backdrop-filter: var(--ets-glass-blur);
+  box-shadow: var(--ets-glass-light-edge); font-weight: 600; color: #15213a; transition: background-color .2s var(--ets-ease-out), transform .12s var(--ets-ease-out); }
+html body .ets-chip:hover { background: rgba(255, 255, 255, .78); box-shadow: var(--ets-glass-light-edge); }
+html body .ets-chip:active { transform: scale(.97); }
+html body .ets-chip[aria-current='page'] { background: var(--ets-glass-dark); box-shadow: var(--ets-glass-dark-edge); color: #fff; }
+
+/* Product cards in grids */
+html body product-card .card-gallery { border-radius: 4px; background-color: #efebe3; }
+html body product-card .text-block p { font: 500 15px/1.35 var(--ets-sans); color: #15213a; }
+html body product-card product-price { font-weight: 500; color: #3a4556; }
+/* Filters and sort */
+html body .facets--horizontal { border: 0; }
+html body .facets__panel, html body .facets-remove, html body .sorting-filter__select-wrapper { border-radius: 999px; }
+html body .facets-remove { background: var(--ets-glass-light); box-shadow: var(--ets-glass-light-edge); border: 0; }
+
+/* Product page */
+html body .product-details h1 { font: 400 clamp(34px, 3.4vw, 54px)/1.04 var(--ets-serif); letter-spacing: -.02em; color: #15213a; }
+html body .product-details product-price .price { font-family: var(--ets-sans); font-weight: 600; }
+html body .ets-trade-note, html body .ets-perks, html body .ets-calc, html body .ets-closure, html body .pickup-availability__row, html body .cart-summary {
+  border: 0; border-radius: 20px; background: var(--ets-glass-panel); -webkit-backdrop-filter: var(--ets-glass-blur); backdrop-filter: var(--ets-glass-blur); box-shadow: var(--ets-glass-panel-edge); }
+html body .ets-closure { background: rgba(251, 243, 228, .72); }
+html body .pickup-availability__row { padding: 14px 16px; }
+html body .ets-perks li + li { border-top: 1px solid rgba(21, 33, 58, .08); }
+/* Option buttons: glass pills, the chosen one in dark glass */
+html body .variant-option__button-label { border: 0; border-radius: 999px; background: var(--ets-glass-light); box-shadow: var(--ets-glass-light-edge); overflow: hidden; transition: transform .12s var(--ets-ease-out); }
+html body .variant-option__button-label:active { transform: scale(.97); }
+html body .variant-option__button-label__pill { border-radius: 999px; background: var(--ets-glass-dark); box-shadow: var(--ets-glass-dark-edge); }
+html body quantity-selector-component.quantity-selector { border: 0; background: var(--ets-glass-light); box-shadow: var(--ets-glass-light-edge); }
+html body .sticky-add-to-cart__bar { background: rgba(250, 248, 243, .7); -webkit-backdrop-filter: var(--ets-glass-blur); backdrop-filter: var(--ets-glass-blur); box-shadow: var(--ets-glass-panel-edge); }
+html body .product-information__media .media-gallery img, html body media-gallery slideshow-slide { border-radius: 6px; }
+
+/* Cart */
+html body .cart-page h1 { font: 400 clamp(36px, 4vw, 60px)/1 var(--ets-serif); letter-spacing: -.02em; }
+html body .cart-page__summary > .section-background { background: transparent !important; }
+html body .cart-summary { padding: clamp(18px, 2vw, 28px); }

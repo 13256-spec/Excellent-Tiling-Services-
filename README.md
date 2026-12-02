@@ -112,6 +112,13 @@ shows as plain stacked panels; if the video cannot load it fades between the sta
 - **Same draft: builds swapped on the owner's instruction.** The home page (`templates/index.json`) now plays the charcoal build
   (white words; captions follow that clip's order: tile -> vanity, tapware and bath -> shower screen -> mirror last), and the
   services page plays the golden build again. The home "Bathroomware" panel uses the charcoal photo.
+- **Same draft: shopping screens (owner: "glassy buttons and all, minimalistic").** A "Shopping screens" block at the end of
+  `assets/ets-minimal.css` restyles, without touching markup: collection and search headings (very large serif title), brand and
+  range chips (glass pills, current one dark glass), product cards (square-cornered photo, lighter text), the product page
+  (serif title, option buttons as glass pills with the chosen one in dark glass, glass quantity control, trade note, delivery
+  list, calculator, pickup row and closure note as frosted panels, glass sticky add-to-cart bar) and the cart (serif title,
+  frosted summary panel). White Horizon section backgrounds become paper. Tried with an injected stylesheet first, then checked
+  at 1440 and 390 wide on /collections/tiles, a product with options, the cart with an item and /search.
 
 ## Product page tidy: mosaics per sheet, "Why shop with us" removed, FAQ + warranty merged (16–17 Nov 2026, draft theme, waiting to be published)
 
