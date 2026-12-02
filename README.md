@@ -129,6 +129,10 @@ shows as plain stacked panels; if the video cannot load it fades between the sta
   shows on every theme at once: the menu, the collection chips and the departments index.
 - **Same draft: empty cart.** The "Your cart is empty" screen is one glossy glass card (large serif title, log-in line, dark
   glass "Continue shopping" button with a highlight) on a warm glow, in `assets/ets-minimal.css`.
+- **Same draft: fewer trade prompts (owner: "too many apply for trade buttons, keep only in menu").** `ets-minimal.css` hides
+  the top-bar "Trade account" link, the product page "Builder or tradie? Apply" note, the navy trade band (cart and classic
+  home) and the footer column trade links, each only where the block links to the trade application page. The Menu still has
+  "Trade" and "Apply for a trade account", and `/pages/trade-account` itself is unchanged.
 
 ## Product page tidy: mosaics per sheet, "Why shop with us" removed, FAQ + warranty merged (16–17 Nov 2026, draft theme, waiting to be published)
 
