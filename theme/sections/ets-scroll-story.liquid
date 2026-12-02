@@ -176,7 +176,7 @@
       if (bare && (r.top < -8) !== was) { was = r.top < -8; document.documentElement.classList.toggle('ets-ss-scrolled', was); }   // tuck the top notice bar away once scrolling starts
       root.style.setProperty('--p', p.toFixed(4));
       for (var i = 1; i < n; i++) {                       // stage i fades in over the second half of the step before it
-        var o = clamp((t - (i - 1) - .35) / .5);
+        var o = clamp((t - (i - 1) - (stages[i].hasAttribute('data-still') ? .12 : .35)) / .5);   // own-picture stages start sooner, so the picture is mostly in when the words change
         stages[i].style.setProperty('--o', (o * o * (3 - 2 * o)).toFixed(3));
       }
       var now = Math.min(n - 1, Math.round(t + .05));

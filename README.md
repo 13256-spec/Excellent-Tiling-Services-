@@ -141,6 +141,16 @@ shows as plain stacked panels; if the video cannot load it fades between the sta
   touches or points at it; a panel the customer opened from the bag icon stays open.
   The theme now announces cart changes as `shopify:cart:lines-update`, not `cart:update`, so the bag-icon number in
   `ets-2026.js` had stopped updating after an add; `ets-minimal.js` re-sends `cart:update` so it counts again.
+- **On that draft: slim footer and merged home story (owner: "footers shorter, skinnier, sleeker" and "a merger motion
+  transition" after step 05 / 05).** Footer, CSS only at the end of `ets-minimal.css`: quote line and button on one row,
+  one-row newsletter, tighter link columns (two short columns per list on wide screens), smaller logo and legal strip.
+  Height went from 1,178px to 439px at 1440 wide and from 1,646px to 927px on a phone. A Higgsfield concept image
+  (job 0db49d3c) was made for ideas; the footer itself has no pictures. Home page: the separate "Shop by department"
+  panels section is gone; its four panels (Tiles, Bathroomware, Tools and adhesives, Or let us build it) are now stages
+  6 to 9 of the pinned story, so each photo dissolves in over the last video frame and then into the next.
+  `ets-scroll-story.liquid` has two new stage settings: "Show this stage's own picture" (stages after the clip; the video
+  only covers the stages before them, and the 05 / 05 counter counts only those) and "Opposite word colour" (ink words on
+  a light photo inside a dark story). The Bathroomware stage now uses the golden bathroom photo. Up to 12 stages.
 - **On that draft: fewer trade prompts (owner: "too many apply for trade buttons, keep only in menu").** `ets-minimal.css` hides
   the top-bar "Trade account" link, the product page "Builder or tradie? Apply" note, the navy trade band (cart and classic
   home) and the footer column trade links, each only where the block links to the trade application page. The Menu still has
