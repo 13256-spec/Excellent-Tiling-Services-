@@ -37,7 +37,7 @@
         </div>
         <div class="ets-wrap ets-ss__copy">
           {%- if section.settings.pin and section.blocks.size > 1 -%}<p class="ets-ss__count" aria-hidden="true">{{ forloop.index | prepend: '0' | slice: -2, 2 }} / {{ forloop.length | prepend: '0' | slice: -2, 2 }}</p>{%- endif -%}
-          {%- if forloop.first and section.settings.pin -%}
+          {%- if forloop.first and section.index == 1 -%}
             <h1 class="ets-ss__title">{{ block.settings.heading }}</h1>
           {%- else -%}
             <h2 class="ets-ss__title">{{ block.settings.heading }}</h2>

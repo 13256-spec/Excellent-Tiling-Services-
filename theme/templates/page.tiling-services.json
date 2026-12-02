@@ -10,18 +10,28 @@
 {
   "sections": {
     "hero": {
-      "type": "ets-page-hero",
+      "type": "ets-scroll-story",
       "settings": {
-        "eyebrow": "Renovations & tiling · Perth",
-        "heading": "Bathroom renovations and <em>tiling</em> in Perth.",
-        "text": "Bathrooms, ensuites, laundries and kitchens: stripped out, waterproofed, tiled and fitted off by one licensed and insured Perth team, using products from our own range.",
-        "image": "shopify://shop_images/DSA66SS06_2.jpg",
-        "btn_1_label": "Book a free measure & quote",
-        "btn_1_link": "shopify://pages/request-a-quote",
-        "btn_2_label": "Book a showroom visit",
-        "btn_2_link": "shopify://pages/book-appointment",
-        "show_crumbs": true
-      }
+        "label": "Bathroom renovations and tiling in Perth",
+        "pin": false,
+        "bare": false,
+        "length": 80
+      },
+      "blocks": {
+        "h": {
+          "type": "stage",
+          "settings": {
+            "image": "shopify://shop_images/ets-bathroom-build-5-finished-golden.jpg",
+            "heading": "Bathroom renovations and <em>tiling</em> in Perth.",
+            "text": "Bathrooms, ensuites, laundries and kitchens: stripped out, waterproofed, tiled and fitted off by one licensed and insured Perth team, using products from our own range.",
+            "btn_1_label": "Book a free measure & quote",
+            "btn_1_link": "shopify://pages/request-a-quote"
+          }
+        }
+      },
+      "block_order": [
+        "h"
+      ]
     },
     "trust": {
       "type": "ets-trust",
@@ -33,7 +43,7 @@
         "eyebrow": "What we do",
         "heading": "Renovations, tiling and <em>repairs</em>.",
         "link_label": "",
-        "bg": "white"
+        "bg": "none"
       },
       "blocks": {
         "0": {
@@ -91,7 +101,7 @@
     "why": {
       "type": "ets-split",
       "settings": {
-        "image": "shopify://shop_images/DSAYFR600331_2.jpg",
+        "image": "shopify://shop_images/ets-bathroom-build-5-finished-golden.jpg",
         "flip": true,
         "bg": "none",
         "eyebrow": "Supply + install",
@@ -103,47 +113,58 @@
       }
     },
     "steps": {
-      "type": "ets-steps",
+      "type": "ets-scroll-story",
       "settings": {
-        "eyebrow": "How it works",
-        "heading": "From first call to <em>handover</em>.",
-        "bg": "sand"
+        "label": "How a renovation with us works",
+        "video_asset": "ets-bathroom-build-wide.mp4",
+        "video_asset_mobile": "ets-bathroom-build-tall.mp4",
+        "pin": true,
+        "bare": false,
+        "length": 80
       },
       "blocks": {
-        "0": {
-          "type": "step",
+        "s1": {
+          "type": "stage",
           "settings": {
-            "title": "Tell us about the job",
-            "text": "Send the room, suburb, rough size and timing through our quote form, or call the team."
+            "image": "shopify://shop_images/ets-bathroom-build-1-bare.jpg",
+            "heading": "Tell us about the job.",
+            "text": "Send the room, suburb, rough size and timing through our quote form, or call the team.",
+            "btn_1_label": "Book a free measure & quote",
+            "btn_1_link": "shopify://pages/request-a-quote"
           }
         },
-        "1": {
-          "type": "step",
+        "s2": {
+          "type": "stage",
           "settings": {
-            "title": "Free measure & quote",
+            "image": "shopify://shop_images/ets-bathroom-build-1-bare.jpg",
+            "heading": "Free measure & quote.",
             "text": "We visit, measure up, talk through options and send a clear written quote, free."
           }
         },
-        "2": {
-          "type": "step",
+        "s3": {
+          "type": "stage",
           "settings": {
-            "title": "Choose your products",
+            "image": "shopify://shop_images/ets-bathroom-build-2-tiled.jpg",
+            "heading": "Choose your products.",
             "text": "Visit the Maddington showroom by appointment to pick tiles, vanity and tapware."
           }
         },
-        "3": {
-          "type": "step",
+        "s4": {
+          "type": "stage",
           "settings": {
-            "title": "Build & handover",
-            "text": "Our team completes the work and walks you through the finished room."
+            "image": "shopify://shop_images/ets-bathroom-build-5-finished-golden.jpg",
+            "heading": "Build & handover.",
+            "text": "Our team completes the work and walks you through the finished room.",
+            "btn_1_label": "Book a free measure & quote",
+            "btn_1_link": "shopify://pages/request-a-quote"
           }
         }
       },
       "block_order": [
-        "0",
-        "1",
-        "2",
-        "3"
+        "s1",
+        "s2",
+        "s3",
+        "s4"
       ]
     },
     "faq": {
@@ -191,27 +212,14 @@
         "2",
         "3"
       ]
-    },
-    "cta": {
-      "type": "ets-cta",
-      "settings": {
-        "eyebrow": "Free measure & quote",
-        "heading": "Planning a <em>renovation</em>?",
-        "text": "Tell us about the room and when you'd like it done, and we'll arrange a free measure and quote.",
-        "btn_1_label": "Book a free measure & quote",
-        "btn_1_link": "shopify://pages/request-a-quote",
-        "btn_2_label": "Contact us",
-        "btn_2_link": "shopify://pages/contact"
-      }
     }
   },
   "order": [
     "hero",
-    "trust",
     "services",
-    "why",
     "steps",
-    "faq",
-    "cta"
+    "why",
+    "trust",
+    "faq"
   ]
 }
