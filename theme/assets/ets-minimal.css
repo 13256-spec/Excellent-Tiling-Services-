@@ -52,27 +52,28 @@ html body main .ets-sec:has(.ets-tabs) .ets-card__opts { display: none; }
 @media (min-width: 990px) { html body main .ets-sec:has(.ets-tabs) .ets-rail { gap: 28px; grid-auto-columns: calc(25% - 21px); } }
 
 /* ---------- Footer: same paper, one big line and one button, slim columns ---------- */
-html body footer .ets-ftr { background: var(--ets-bg, #f6f4ef); color: #15213a; border-top: 1px solid rgba(21, 33, 58, .14); }
-html body footer .ets-ftr :is(a, p, h2, h3, li, span, strong, small, label) { color: #15213a; }
-html body footer .ets-ftr__cta { align-items: flex-end; padding-block: clamp(56px, 8vw, 112px) clamp(36px, 5vw, 64px); border: 0; }
-html body footer .ets-ftr__cta .ets-eyebrow, html body footer .ets-ftr__cta .ets-btn--ghost, html body footer .ets-ftr .ets-btn__dot { display: none; }
-html body footer .ets-ftr__cta .ets-h2 { margin: 0; max-width: 14ch; font: 400 clamp(40px, 6vw, 92px)/.98 var(--ets-serif); letter-spacing: -.02em; }
-html body footer .ets-ftr__cta .ets-h2 em { font-style: italic; color: #9c7744; }
-html body footer .ets-ftr__cta .ets-btn { min-height: 52px; padding: 0 28px; border-radius: 999px; background: #15213a; color: #fff; box-shadow: none; font: 700 15px/1 var(--ets-sans); }
-html body footer .ets-ftr__cta .ets-btn:hover { background: #9c7744; }
-html body footer .ets-ftr__news { align-items: center; padding-block: 22px; border: 0; border-block: 1px solid rgba(21, 33, 58, .14); background: none; }
-html body footer .ets-ftr__news-title { margin: 0; font: 400 clamp(20px, 2vw, 26px)/1.2 var(--ets-serif); }
-html body footer .ets-ftr__news-title em { font-style: italic; color: #9c7744; }
-html body footer .ets-ftr__news > div > p { display: none; }
-html body footer .ets-news input[type="email"] { background: transparent; border: 1px solid rgba(21, 33, 58, .3); color: #15213a; box-shadow: none; }
-html body footer .ets-news input[type="email"]::placeholder { color: #6a6862; }
-html body footer .ets-news button { background: #15213a; color: #fff; }
-html body footer .ets-news :is(p, small) { color: #6a6862; }
-html body footer .ets-ftr__grid { padding-block: clamp(36px, 5vw, 64px); border: 0; }
-html body footer .ets-ftr__brand > p { display: none; }
-html body footer .ets-ftr__grid h3 { margin: 0 0 14px; font: 700 11.5px/1 var(--ets-sans); letter-spacing: .14em; text-transform: uppercase; color: #15213a; }
-html body footer .ets-ftr__grid :is(li a, p, div > a) { font-size: 14px; color: #3a4556; text-decoration: none; }
-html body footer .ets-ftr__grid a:hover { color: #15213a; text-decoration: underline; text-underline-offset: 4px; }
-html body footer .ets-ftr__social a { border-color: rgba(21, 33, 58, .25); background: none; color: #15213a; }
-html body footer .ets-ftr__base { padding-block: 18px; border-top: 1px solid rgba(21, 33, 58, .14); }
-html body footer .ets-ftr__base :is(span, a) { font-size: 12px; color: #6a6862; }
+html body footer .ets.ets-ftr.ets-sec--ink { background: var(--ets-bg, #f6f4ef); color: #15213a; border-top: 1px solid rgba(21, 33, 58, .14); }
+html body footer .ets.ets-sec--ink :is(p, h2, h3, li, strong, small, label, a:not(.ets-btn)) { color: #15213a; }
+html body footer .ets.ets-sec--ink .ets-ftr__cta { align-items: flex-end; padding-block: clamp(56px, 8vw, 112px) clamp(36px, 5vw, 64px); border: 0; }
+html body footer .ets.ets-sec--ink .ets-ftr__cta .ets-eyebrow, html body footer .ets.ets-sec--ink .ets-ftr__cta .ets-btn--ghost, html body footer .ets.ets-sec--ink .ets-ftr .ets-btn__dot { display: none; }
+html body footer .ets.ets-sec--ink .ets-ftr__cta .ets-h2 { margin: 0; max-width: 14ch; font: 400 clamp(40px, 6vw, 92px)/.98 var(--ets-serif); letter-spacing: -.02em; }
+html body footer .ets.ets-sec--ink .ets-ftr__cta .ets-h2 em { font-style: italic; color: #9c7744; }
+html body footer .ets.ets-sec--ink .ets-ftr__cta .ets-btn { min-height: 52px; padding: 0 28px; border-radius: 999px; background: #15213a; color: #fff; box-shadow: none; font: 700 15px/1 var(--ets-sans); }
+html body footer .ets.ets-sec--ink .ets-ftr__cta .ets-btn * { color: #fff; }
+html body footer .ets.ets-sec--ink .ets-ftr__cta .ets-btn:hover { background: #9c7744; }
+html body footer .ets.ets-sec--ink .ets-ftr__news { align-items: center; padding-block: 22px; border: 0; border-block: 1px solid rgba(21, 33, 58, .14); background: none; }
+html body footer .ets.ets-sec--ink .ets-ftr__news-title { margin: 0; font: 400 clamp(20px, 2vw, 26px)/1.2 var(--ets-serif); }
+html body footer .ets.ets-sec--ink .ets-ftr__news-title em { font-style: italic; color: #9c7744; }
+html body footer .ets.ets-sec--ink .ets-ftr__news > div > p { display: none; }
+html body footer .ets.ets-sec--ink .ets-news input[type="email"] { background: transparent; border: 1px solid rgba(21, 33, 58, .3); color: #15213a; box-shadow: none; }
+html body footer .ets.ets-sec--ink .ets-news input[type="email"]::placeholder { color: #6a6862; }
+html body footer .ets.ets-sec--ink .ets-news button, html body footer .ets.ets-sec--ink .ets-news button * { background: #15213a; color: #fff; }
+html body footer .ets.ets-sec--ink .ets-news :is(p, small) { color: #6a6862; }
+html body footer .ets.ets-sec--ink .ets-ftr__grid { padding-block: clamp(36px, 5vw, 64px); border: 0; }
+html body footer .ets.ets-sec--ink .ets-ftr__brand > p { display: none; }
+html body footer .ets.ets-sec--ink .ets-ftr__grid h3 { margin: 0 0 14px; font: 700 11.5px/1 var(--ets-sans); letter-spacing: .14em; text-transform: uppercase; color: #15213a; }
+html body footer .ets.ets-sec--ink .ets-ftr__grid :is(li a, p, div > a) { font-size: 14px; color: #3a4556; text-decoration: none; }
+html body footer .ets.ets-sec--ink .ets-ftr__grid a:hover { color: #15213a; text-decoration: underline; text-underline-offset: 4px; }
+html body footer .ets.ets-sec--ink .ets-ftr__social a { border-color: rgba(21, 33, 58, .25); background: none; color: #15213a; }
+html body footer .ets.ets-sec--ink .ets-ftr__base { padding-block: 18px; border-top: 1px solid rgba(21, 33, 58, .14); }
+html body footer .ets.ets-sec--ink .ets-ftr__base :is(span, a) { font-size: 12px; color: #6a6862; }
