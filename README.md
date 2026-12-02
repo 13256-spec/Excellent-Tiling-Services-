@@ -119,6 +119,10 @@ shows as plain stacked panels; if the video cannot load it fades between the sta
   list, calculator, pickup row and closure note as frosted panels, glass sticky add-to-cart bar) and the cart (serif title,
   frosted summary panel). White Horizon section backgrounds become paper. Tried with an injected stylesheet first, then checked
   at 1440 and 390 wide on /collections/tiles, a product with options, the cart with an item and /search.
+  Owner then found the collection heading too busy (five lines of description and about 25 wrapped chips before any product):
+  the description is clamped to two lines (full text stays in the page) and the chips are one sideways-scrolling row with the
+  current chip first. Heading height on /collections/tiles went from about 600px to 402px, so products show on the first screen.
+  CSS only: the draft's `sections/ets-collection-hero.liquid` differs from the repo copy (7,020 vs 6,876 bytes), so it was not edited.
 
 ## Product page tidy: mosaics per sheet, "Why shop with us" removed, FAQ + warranty merged (16–17 Nov 2026, draft theme, waiting to be published)
 

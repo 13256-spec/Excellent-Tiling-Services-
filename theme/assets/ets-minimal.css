@@ -193,3 +193,12 @@ html body .product-information__media .media-gallery img, html body media-galler
 html body .cart-page h1 { font: 400 clamp(36px, 4vw, 60px)/1 var(--ets-serif); letter-spacing: -.02em; }
 html body .cart-page__summary > .section-background { background: transparent !important; }
 html body .cart-summary { padding: clamp(18px, 2vw, 28px); }
+
+/* Collection heading kept short: two lines of description and one row of chips that scrolls sideways (current one first). */
+html body main .ets-phero .ets-coll-lede { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; max-width: 60ch; }
+html body main .ets-phero .ets-chips { display: flex; flex-wrap: nowrap; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 18px calc(-1 * var(--ets-gutter)) 0; padding: 6px var(--ets-gutter) 16px;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--ets-gutter), #000 calc(100% - 72px), transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 var(--ets-gutter), #000 calc(100% - 72px), transparent 100%); }
+html body main .ets-phero .ets-chips::-webkit-scrollbar { display: none; }
+html body main .ets-phero .ets-chip { flex: 0 0 auto; }
+html body main .ets-phero .ets-chip[aria-current='page'] { order: -1; }
+html body main .ets-phero .ets-shortcuts .ets-chips { margin-top: 0; }
