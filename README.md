@@ -133,7 +133,13 @@ shows as plain stacked panels; if the video cannot load it fades between the sta
 - **The owner published "Next changes (draft)" (145838506047) on 2 Dec 2026**; it is the live theme, with everything in
   the "On that draft" entries below.
 - **The owner published "Logo spacing (draft)" (145839587391) on 2 Dec 2026**; it is the live theme.
-- **Draft waiting to be published: "ETS 2026 – Phone logo spacing (draft)" (id 145839783999)**, a copy of the live theme
+- **The owner published "Phone logo spacing (draft)" (145839783999) on 2 Dec 2026**; it is the live theme.
+- **Draft waiting to be published: "ETS 2026 – Quiet landing (draft)" (id 145839980607)**, a copy of the live theme plus
+  a home page that opens on the picture alone (owner: "no text, just minimal, as they scroll it shows"). New story-section
+  setting "Start with no words": the first headline, button and haze stay hidden until the visitor scrolls 8px, then rise
+  in; a thin moving line at the bottom hints at scrolling. Without JavaScript or with reduced motion the words show as before.
+  Preview: `https://excellenttilingservices.com/?preview_theme_id=145839980607`. To go live: Online Store -> Themes -> that draft -> Publish.
+- **Earlier draft, now live: "ETS 2026 – Phone logo spacing (draft)" (id 145839783999)**, a copy of the live theme
   plus the same room after the logo on phones (the logo pill keeps its width; the tools pill is tighter). Preview:
   `https://excellenttilingservices.com/?preview_theme_id=145839783999`. To go live: Online Store -> Themes -> that draft -> Publish.
 - **Earlier draft, now live: "ETS 2026 – Logo spacing (draft)" (id 145839587391)**, a copy of the live theme plus
