@@ -63,6 +63,15 @@ shows as plain stacked panels; if the video cannot load it fades between the sta
   (trade button, eyebrow and brand paragraph hidden). On the owner's instruction the line "Pictured: an illustration using
   products from our range" was removed from the last stage. Other pages still show the old menu and footer until the stylesheet
   is loaded from `layout/theme.liquid`.
+- **Fifth pass (owner: add the search, switch it on everywhere, "glassy buttons and all").** `layout/theme.liquid` on the draft
+  now loads `assets/ets-minimal.css` and `assets/ets-minimal.js` on every page (two lines after `ets-premium.css`; remove them to
+  go back). Every page gets: the slim glass header (logo, Menu, search, phone, login, cart; the menu row is hidden and the
+  search box opens from a new search button added by the script, closes on Escape or a click outside), the full-screen menu,
+  the paper footer, paper instead of white blocks, and two glass button finishes (dark glass for the main action such as Add
+  to cart, Continue shopping, Get a free quote, Subscribe; light glass for second actions, arrows and buttons on photos). On
+  the home preview the header floats as two glass pills. Checked at 1440 and 390 wide on home, /collections/tiles, a product,
+  cart, FAQs and the quote page: no Liquid or script errors. Collection chips, filters, product gallery and forms keep their
+  existing layout; the navy trade band is unchanged.
 - Next, if the owner likes it: copy `index.scroll.json` over `templates/index.json` on the draft, then publish.
 
 ## Product page tidy: mosaics per sheet, "Why shop with us" removed, FAQ + warranty merged (16–17 Nov 2026, draft theme, waiting to be published)
