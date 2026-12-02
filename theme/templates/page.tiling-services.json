@@ -15,7 +15,8 @@
         "label": "Bathroom renovations and tiling in Perth",
         "pin": false,
         "bare": false,
-        "length": 80
+        "length": 80,
+        "quiet_footer": true
       },
       "blocks": {
         "h": {
@@ -32,10 +33,6 @@
       "block_order": [
         "h"
       ]
-    },
-    "trust": {
-      "type": "ets-trust",
-      "settings": {}
     },
     "services": {
       "type": "ets-services",
@@ -98,20 +95,6 @@
         "3"
       ]
     },
-    "why": {
-      "type": "ets-split",
-      "settings": {
-        "image": "shopify://shop_images/ets-bathroom-build-5-finished-golden.jpg",
-        "flip": true,
-        "bg": "none",
-        "eyebrow": "Supply + install",
-        "heading": "We supply it and <em>install</em> it.",
-        "text": "<p>Because we supply the tiles, vanities and tapware ourselves, you choose from our range in the Maddington showroom and our team installs exactly what you picked — one point of contact from quote to handover.</p>",
-        "checks": "Licensed and insured\nFree measure and quote\nChoose products in our Maddington showroom\nOne quote covering supply and labour",
-        "btn_1_label": "Book a free measure & quote",
-        "btn_1_link": "shopify://pages/request-a-quote"
-      }
-    },
     "steps": {
       "type": "ets-scroll-story",
       "settings": {
@@ -168,60 +151,11 @@
         "s3",
         "s4"
       ]
-    },
-    "faq": {
-      "type": "ets-faq",
-      "settings": {
-        "eyebrow": "Renovation FAQs",
-        "heading": "Common <em>questions</em>.",
-        "text": "Anything else? Call the team.",
-        "open_first": true,
-        "bg": "none"
-      },
-      "blocks": {
-        "0": {
-          "type": "question",
-          "settings": {
-            "question": "Which areas do you cover?",
-            "answer": "<p>We work across the Perth metro area. Send your suburb with your enquiry and we'll confirm.</p>"
-          }
-        },
-        "1": {
-          "type": "question",
-          "settings": {
-            "question": "Do you supply the products as well?",
-            "answer": "<p>Yes. Tiles, vanities, basins, tapware, toilets, mirrors and accessories can all come from our range, and you can see them in our Maddington showroom before you decide.</p>"
-          }
-        },
-        "2": {
-          "type": "question",
-          "settings": {
-            "question": "Can you fix a leaking shower without a full renovation?",
-            "answer": "<p>Often, yes. Depending on the cause, a leak can sometimes be fixed by re-grouting and re-sealing, regrading, or replacing the membrane in the affected area. We'll inspect it and explain the options.</p>"
-          }
-        },
-        "3": {
-          "type": "question",
-          "settings": {
-            "question": "How do I get a quote?",
-            "answer": "<p><a href=\"/pages/request-a-quote\">Fill in the quote form</a> with your suburb, the room, approximate size and timing. Photos help — you can email them after submitting.</p>"
-          }
-        }
-      },
-      "block_order": [
-        "0",
-        "1",
-        "2",
-        "3"
-      ]
     }
   },
   "order": [
     "hero",
     "services",
-    "steps",
-    "why",
-    "trust",
-    "faq"
+    "steps"
   ]
 }
