@@ -1,7 +1,46 @@
 /* ETS minimal look (2 Dec 2026): menu drawer, product row and footer in the paper / ink / brass style of the story panels.
-   Loaded by sections/ets-scroll-story.liquid when "Hide the big menu on this page" is on, so for now only the home page.
-   Restyles the existing markup of ets-header (drawer), ets-product-tabs and ets-footer; no markup is changed.
-   To use it site-wide later, load it from layout/theme.liquid instead. */
+   Loaded on every page from layout/theme.liquid, after the other ETS stylesheets, with assets/ets-minimal.js (search button).
+   Restyles the existing markup of ets-header, the product tabs, the footer and the buttons; no markup is changed. */
+
+/* ---------- Glass: two button surfaces used everywhere ---------- */
+:root {
+  --ets-glass-light: rgba(255, 255, 255, .46);
+  --ets-glass-light-edge: inset 0 1px 0 rgba(255, 255, 255, .85), inset 0 0 0 1px rgba(255, 255, 255, .55), 0 10px 28px -14px rgba(21, 33, 58, .4);
+  --ets-glass-dark: linear-gradient(180deg, rgba(44, 60, 96, .9), rgba(21, 33, 58, .92));
+  --ets-glass-dark-edge: inset 0 1px 0 rgba(255, 255, 255, .3), inset 0 0 0 1px rgba(255, 255, 255, .12), 0 12px 30px -14px rgba(21, 33, 58, .6);
+  --ets-glass-blur: blur(16px) saturate(1.5);
+}
+/* Dark glass: the main action on a page (add to cart, checkout, quote, subscribe). */
+html body .ets-btn:not(.ets-btn--ghost), html body .add-to-cart-button, html body .cart__checkout-button, html body .button:not(.button-unstyled):not(.button-secondary),
+html body .ets-news button, html body .ets-drawer__foot .ets-btn:not(.ets-btn--ghost) {
+  background: var(--ets-glass-dark); -webkit-backdrop-filter: var(--ets-glass-blur); backdrop-filter: var(--ets-glass-blur);
+  border: 0; border-radius: 999px; box-shadow: var(--ets-glass-dark-edge); color: #fff;
+  transition: transform .12s var(--ets-ease-out), box-shadow .2s var(--ets-ease-out), filter .2s var(--ets-ease-out); }
+html body .ets-btn:not(.ets-btn--ghost):hover, html body .add-to-cart-button:hover, html body .cart__checkout-button:hover, html body .button:not(.button-unstyled):not(.button-secondary):hover { filter: brightness(1.18); }
+/* Light glass: second actions, arrows, and every button that sits on a photo. */
+html body .ets-btn--ghost:not(.ets-drawer__foot .ets-btn), html body .button-secondary, html body .ets-ss a.ets-ss__btn, html body main .ets-rail__nav button,
+html body #header-group .ets-search input {
+  background: var(--ets-glass-light); -webkit-backdrop-filter: var(--ets-glass-blur); backdrop-filter: var(--ets-glass-blur);
+  border: 0; border-radius: 999px; box-shadow: var(--ets-glass-light-edge); color: #15213a; }
+html body .ets-btn--ghost:not(.ets-drawer__foot .ets-btn):hover, html body .button-secondary:hover, html body .ets-ss a.ets-ss__btn:hover { background: rgba(255, 255, 255, .7); color: #15213a; }
+html body .ets-btn:active, html body .button:not(.button-unstyled):active, html body .ets-ss a.ets-ss__btn:active { transform: scale(.97); }
+@media (prefers-reduced-motion: reduce) { html body .ets-btn, html body .button { transition: none; } }
+
+/* ---------- Header on every page: logo, Menu, search and cart only; the menu row and search box are tucked away ---------- */
+html body #header-group .ets-hdr { background: rgba(246, 244, 239, .78); -webkit-backdrop-filter: var(--ets-glass-blur); backdrop-filter: var(--ets-glass-blur); border: 0; box-shadow: 0 1px 0 rgba(21, 33, 58, .08); }
+html body #header-group .ets-nav { display: none; }
+html body #header-group .ets-hdr__bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 12px; }
+html body #header-group .ets-burger { display: inline-flex; }
+html body #header-group .ets-search-toggle { display: inline-grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: none; color: #15213a; cursor: pointer; }
+html body #header-group .ets-search-toggle:hover { background: rgba(21, 33, 58, .07); }
+html body #header-group .ets-search-toggle:focus-visible { outline: 2px solid #9c7744; outline-offset: 2px; }
+html body #header-group .ets-search { display: none; }
+html.ets-search-open body #header-group .ets-search { display: block; position: absolute; z-index: 5; left: 50%; top: calc(100% + 10px); transform: translateX(-50%);
+  width: min(640px, calc(100vw - 2 * var(--ets-gutter))); max-width: none; pointer-events: auto; }
+html.ets-search-open body #header-group .ets-search input { background: rgba(255, 255, 255, .82); }
+
+/* ---------- Surfaces: white blocks become the same paper as the page ---------- */
+html body main .ets-sec--white, html body main .ets-specs { background: var(--ets-bg, #f6f4ef); }
 
 /* ---------- Menu: full-screen paper sheet, big numbered serif links, one photo ---------- */
 html body .ets-drawer__panel { width: 100vw; max-width: none; background: var(--ets-bg, #f6f4ef); color: #15213a; box-shadow: none; }
@@ -23,8 +62,8 @@ html body .ets-dnav__sub a:hover { color: #15213a; text-decoration: underline; t
 html body .ets-drawer__body::after { content: ""; grid-area: photo; position: sticky; top: 8px; align-self: start; height: min(68vh, 620px); border-radius: 3px;
   background: #e9e3d6 var(--ets-menu-img, none) center / cover no-repeat; }
 html body .ets-drawer__foot { grid-area: foot; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; margin: 28px 0 0; padding: 0; border: 0; background: none; }
-html body .ets-drawer__foot .ets-btn { width: auto; min-height: 48px; padding: 0 24px; border-radius: 999px; background: #15213a; color: #fff; box-shadow: none; font: 700 14.5px/1 var(--ets-sans); }
-html body .ets-drawer__foot .ets-btn--ghost { padding: 0; min-height: 0; border-radius: 0; background: none; color: #15213a; text-decoration: underline; text-underline-offset: 5px; }
+html body .ets-drawer__foot .ets-btn { width: auto; min-height: 48px; padding: 0 24px; border-radius: 999px; font: 700 14.5px/1 var(--ets-sans); }
+html body .ets-drawer__foot .ets-btn--ghost { padding: 0; min-height: 0; border-radius: 0; background: none; box-shadow: none; color: #15213a; text-decoration: underline; text-underline-offset: 5px; }
 html body .ets-drawer__foot .ets-btn__dot { display: none; }
 html body .ets-drawer__contact { grid-area: contact; margin: 22px 0 0; padding: 16px 0 0; border: 0; border-top: 1px solid rgba(21, 33, 58, .14); border-radius: 0; background: none;
   font: 600 11.5px/2 var(--ets-sans); letter-spacing: .12em; text-transform: uppercase; color: #3a4556; }
@@ -44,7 +83,6 @@ html body main .ets-tabs { display: flex; flex-wrap: wrap; gap: 8px 30px; width:
 html body main .ets-tabs button { padding: 0 0 8px; border: 0; border-bottom: 1.5px solid transparent; border-radius: 0; background: none; box-shadow: none;
   font: 500 15px/1.2 var(--ets-sans); color: #3a4556; }
 html body main .ets-tabs button[aria-selected="true"] { color: #15213a; border-bottom-color: #9c7744; background: none; }
-html body main .ets-sec:has(.ets-tabs) .ets-rail__nav button { background: none; border: 1px solid rgba(21, 33, 58, .2); box-shadow: none; color: #15213a; }
 html body main .ets-sec:has(.ets-tabs) .ets-card__media { border-radius: 2px; box-shadow: none; }
 html body main .ets-sec:has(.ets-tabs) .ets-card__title { margin-top: 14px; font: 500 15px/1.35 var(--ets-sans); letter-spacing: 0; color: #15213a; }
 html body main .ets-sec:has(.ets-tabs) .ets-card__price { font-size: 14px; font-weight: 500; color: #3a4556; }
@@ -58,16 +96,15 @@ html body footer .ets.ets-sec--ink .ets-ftr__cta { align-items: flex-end; paddin
 html body footer .ets.ets-sec--ink .ets-ftr__cta .ets-eyebrow, html body footer .ets.ets-sec--ink .ets-ftr__cta .ets-btn--ghost, html body footer .ets.ets-sec--ink .ets-ftr .ets-btn__dot { display: none; }
 html body footer .ets.ets-sec--ink .ets-ftr__cta .ets-h2 { margin: 0; max-width: 14ch; font: 400 clamp(40px, 6vw, 92px)/.98 var(--ets-serif); letter-spacing: -.02em; }
 html body footer .ets.ets-sec--ink .ets-ftr__cta .ets-h2 em { font-style: italic; color: #9c7744; }
-html body footer .ets.ets-sec--ink .ets-ftr__cta .ets-btn { min-height: 52px; padding: 0 28px; border-radius: 999px; background: #15213a; color: #fff; box-shadow: none; font: 700 15px/1 var(--ets-sans); }
+html body footer .ets.ets-sec--ink .ets-ftr__cta .ets-btn { min-height: 52px; padding: 0 28px; border-radius: 999px; font: 700 15px/1 var(--ets-sans); }
 html body footer .ets.ets-sec--ink .ets-ftr__cta .ets-btn, html body footer .ets.ets-sec--ink .ets-ftr__cta .ets-btn * { color: #fff !important; }   /* the theme's light button sets ink text with a variable */
-html body footer .ets.ets-sec--ink .ets-ftr__cta .ets-btn:hover { background: #9c7744; }
 html body footer .ets.ets-sec--ink .ets-ftr__news { align-items: center; padding-block: 22px; border: 0; border-block: 1px solid rgba(21, 33, 58, .14); background: none; }
 html body footer .ets.ets-sec--ink .ets-ftr__news-title { margin: 0; font: 400 clamp(20px, 2vw, 26px)/1.2 var(--ets-serif); }
 html body footer .ets.ets-sec--ink .ets-ftr__news-title em { font-style: italic; color: #9c7744; }
 html body footer .ets.ets-sec--ink .ets-ftr__news > div > p { display: none; }
 html body footer .ets.ets-sec--ink .ets-news input[type="email"] { background: transparent; border: 1px solid rgba(21, 33, 58, .3); color: #15213a; box-shadow: none; }
 html body footer .ets.ets-sec--ink .ets-news input[type="email"]::placeholder { color: #6a6862; }
-html body footer .ets.ets-sec--ink .ets-news button, html body footer .ets.ets-sec--ink .ets-news button * { background: #15213a; color: #fff !important; }
+html body footer .ets.ets-sec--ink .ets-news button, html body footer .ets.ets-sec--ink .ets-news button * { color: #fff !important; }
 html body footer .ets.ets-sec--ink .ets-news :is(p, small) { color: #6a6862; }
 html body footer .ets.ets-sec--ink .ets-ftr__grid { padding-block: clamp(36px, 5vw, 64px); border: 0; }
 html body footer .ets.ets-sec--ink .ets-ftr__brand > p { display: none; }
