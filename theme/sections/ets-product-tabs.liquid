@@ -24,7 +24,15 @@
       {%- assign c = block.settings.collection -%}
       <div id="EtsPanel-{{ block.id }}"{% if section.blocks.size > 1 %} role="tabpanel" aria-labelledby="EtsTab-{{ block.id }}"{% endif %} {% unless forloop.first %}hidden{% endunless %} data-ets-rail-panel>
         <div class="ets-rail" data-ets-rail>
+          {%- comment -%} Hand-picked products come first; without any, the first products of the collection are shown. {%- endcomment -%}
+          {%- assign picks = block.settings.picks -%}
+          {%- if picks.count > 0 -%}
+            {%- for product in picks limit: limit -%}
+              {% render 'ets-card', product: product %}
+            {%- endfor -%}
+          {%- endif -%}
           {%- for product in c.products limit: limit -%}
+            {%- if picks.count > 0 -%}{%- break -%}{%- endif -%}
             {% render 'ets-card', product: product %}
           {%- else -%}
             {%- for i in (1..4) -%}
@@ -55,7 +63,8 @@
       "limit": 6,
       "settings": [
         { "type": "collection", "id": "collection", "label": "Collection" },
-        { "type": "text", "id": "label", "label": "Tab label" }
+        { "type": "text", "id": "label", "label": "Tab label" },
+        { "type": "product_list", "id": "picks", "label": "Hand-picked products", "limit": 16, "info": "Shown instead of the first products of the collection. Leave empty to follow the collection's own order." }
       ]
     }
   ],

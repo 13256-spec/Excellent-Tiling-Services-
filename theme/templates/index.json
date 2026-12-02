@@ -133,28 +133,67 @@
           "type": "tab",
           "settings": {
             "collection": "tiles",
-            "label": "Tiles"
+            "label": "Tiles",
+            "picks": [
+              "time-stone-charcoal-porcelain-tile",
+              "terrazzo-lumina-porcelain-tile",
+              "morgan-cloud-porcelain-tile",
+              "lava-etna-porcelain-tile",
+              "particle-warm-porcelain-tile",
+              "sand-white-porcelain-tile",
+              "time-stone-moon-porcelain-tile",
+              "morgan-storm-porcelain-tile"
+            ]
           }
         },
         "1": {
           "type": "tab",
           "settings": {
             "collection": "bathroom-vanities",
-            "label": "Vanities"
+            "label": "Vanities",
+            "picks": [
+              "mela-brittany-1500-fluted-curved-wall-hung-vanity-with-4-drawers",
+              "mela-luna-1200-curved-wall-hung-vanity-with-drawer",
+              "mela-paddy-1200-wall-hung-vanity",
+              "mela-milano-900-wall-hung-vanity-with-drawers",
+              "mela-clark-1200-wall-hung-vanity-with-2-drawers-open-shelves",
+              "mela-hampton-1200-wall-hung-vanity-with-door-drawers",
+              "mela-pastel-1200-wall-hung-vanity-with-door-drawers",
+              "mela-shaker-1200-wall-hung-vanity-with-door-drawers"
+            ]
           }
         },
         "2": {
           "type": "tab",
           "settings": {
             "collection": "tapware",
-            "label": "Tapware"
+            "label": "Tapware",
+            "picks": [
+              "mela-bruno-tall-basin-mixer",
+              "mela-flova-gooseneck-kitchen-mixer",
+              "mela-palco-rondo-free-standing-bath-mixer",
+              "mela-palco-rondo-combination-shower-set-with-rail",
+              "mela-palco-tall-basin-mixer",
+              "mela-cassa-pull-out-sink-mixer-black-hose",
+              "mela-palco-wall-spout-mixer-set",
+              "mela-rondo-basin-mixer"
+            ]
           }
         },
         "3": {
           "type": "tab",
           "settings": {
             "collection": "mirrors",
-            "label": "Mirrors"
+            "label": "Mirrors",
+            "picks": [
+              "mela-vera-led-oval-mirror",
+              "mela-mia-450-led-oval-mirror",
+              "mela-suri-framed-round-mirror",
+              "mela-porter-mirror-cabinet",
+              "mela-zoe-600-arch-mirror-cabinet",
+              "mela-aeri-1200-led-arch-mirror",
+              "mela-vera-oval-mirror-cabinet"
+            ]
           }
         }
       },

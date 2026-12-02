@@ -157,6 +157,11 @@ shows as plain stacked panels; if the video cannot load it fades between the sta
   Showroom columns sit on the left and the sign-up (small capitals line, soft pill field, brass Subscribe) on the right
   behind a thin brass line; small-capitals legal strip with bar separators. Height at 1440 wide is about 295px
   (was 1,178px); on a phone about 834px (was 1,646px).
+- **On that draft: "In the range" shows hand-picked products (owner: "the worst show up first, have the nicest range show
+  first").** The row showed the first products of each collection, which for Vanities was four identical ceramic vanity
+  tops. `ets-product-tabs.liquid` tabs have a new "Hand-picked products" list (shown instead of the collection's first
+  products; empty = old behaviour). `templates/index.json` now lists 7 or 8 per tab, one from each range. No collection or
+  sort order was changed in Shopify, so the collection pages themselves still open in their old order.
 - **On that draft: fewer trade prompts (owner: "too many apply for trade buttons, keep only in menu").** `ets-minimal.css` hides
   the top-bar "Trade account" link, the product page "Builder or tradie? Apply" note, the navy trade band (cart and classic
   home) and the footer column trade links, each only where the block links to the trade application page. The Menu still has
