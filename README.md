@@ -123,6 +123,12 @@ shows as plain stacked panels; if the video cannot load it fades between the sta
   the description is clamped to two lines (full text stays in the page) and the chips are one sideways-scrolling row with the
   current chip first. Heading height on /collections/tiles went from about 600px to 402px, so products show on the first screen.
   CSS only: the draft's `sections/ets-collection-hero.liquid` differs from the repo copy (7,020 vs 6,876 bytes), so it was not edited.
+- **Menu label, live, 2 Dec 2026 (owner's instruction):** in `main-menu-2026-v3` the Brands entry "Eternity tiles"
+  (MenuItem 548180361279, links to /collections/tiles) is now titled **"DSA"**. Done with `menuUpdate`, which needs the whole
+  item tree resent; every other item was sent back unchanged (same ids and order, no userErrors). This is store data, so it
+  shows on every theme at once: the menu, the collection chips and the departments index.
+- **Same draft: empty cart.** The "Your cart is empty" screen is one glossy glass card (large serif title, log-in line, dark
+  glass "Continue shopping" button with a highlight) on a warm glow, in `assets/ets-minimal.css`.
 
 ## Product page tidy: mosaics per sheet, "Why shop with us" removed, FAQ + warranty merged (16–17 Nov 2026, draft theme, waiting to be published)
 
