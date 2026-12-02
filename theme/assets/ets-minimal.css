@@ -182,9 +182,9 @@ html body .ets-closure { background: rgba(251, 243, 228, .72); }
 html body .pickup-availability__row { padding: 14px 16px; }
 html body .ets-perks li + li { border-top: 1px solid rgba(21, 33, 58, .08); }
 /* Option buttons: glass pills, the chosen one in dark glass */
-html body .variant-option__button-label { border: 0; border-radius: 999px; background: var(--ets-glass-light); box-shadow: var(--ets-glass-light-edge); overflow: hidden; transition: transform .12s var(--ets-ease-out); }
+html body .variant-option__button-label { border: 0; border-radius: 999px !important;   /* the older ETS sheets set this with !important */ background: var(--ets-glass-light); box-shadow: var(--ets-glass-light-edge); overflow: hidden; transition: transform .12s var(--ets-ease-out); }
 html body .variant-option__button-label:active { transform: scale(.97); }
-html body .variant-option__button-label__pill { border-radius: 999px; background: var(--ets-glass-dark); box-shadow: var(--ets-glass-dark-edge); }
+html body .variant-option__button-label__pill { border-radius: 999px !important; background: var(--ets-glass-dark); box-shadow: var(--ets-glass-dark-edge); }
 html body quantity-selector-component.quantity-selector { border: 0; background: var(--ets-glass-light); box-shadow: var(--ets-glass-light-edge); }
 html body .sticky-add-to-cart__bar { background: rgba(250, 248, 243, .7); -webkit-backdrop-filter: var(--ets-glass-blur); backdrop-filter: var(--ets-glass-blur); box-shadow: var(--ets-glass-panel-edge); }
 html body .product-information__media .media-gallery img, html body media-gallery slideshow-slide { border-radius: 6px; }
