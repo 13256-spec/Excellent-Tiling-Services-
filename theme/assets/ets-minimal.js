@@ -36,7 +36,7 @@
     if (!armed) return; armed = false; stop();
     timer = setTimeout(function () { var w = document.getElementById('cart-drawer'), d = dlg(); if (d && d.open && w && w.close) w.close(); }, 4000);
   });
-  ['pointerdown', 'pointermove', 'keydown', 'focusin', 'wheel', 'touchstart'].forEach(function (t) {
+  ['pointerdown', 'pointermove', 'keydown', 'wheel', 'touchstart'].forEach(function (t) {
     document.addEventListener(t, function (e) { var d = dlg(); if (d && d.open && d.contains(e.target)) stop(); }, { capture: true, passive: true });
   });
 })();
