@@ -10,7 +10,8 @@
         "bare": true,
         "length": 80,
         "menu_image": "shopify://shop_images/ets-bathroom-build-5-finished-golden.jpg",
-        "dark": true
+        "dark": true,
+        "quiet": true
       },
       "blocks": {
         "s1": {

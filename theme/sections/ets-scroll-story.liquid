@@ -21,7 +21,7 @@
     imagesrcset="{{ first.settings.image | image_url: width: 750 }} 750w, {{ first.settings.image | image_url: width: 1100 }} 1100w, {{ first.settings.image | image_url: width: 1500 }} 1500w, {{ first.settings.image | image_url: width: 1920 }} 1920w, {{ first.settings.image | image_url: width: 2400 }} 2400w"
     imagesizes="100vw">
 {%- endif -%}
-<section class="ets ets-ss{% if section.settings.dark %} ets-ss--dark{% endif %}" data-ets-ss{% if section.settings.pin %} data-pin{% endif %}{% if section.settings.bare %} data-bare{% endif %} style="--ss-n: {{ stages }}; --ss-len: {{ section.settings.length }};" aria-label="{{ section.settings.label | escape }}">
+<section class="ets ets-ss{% if section.settings.dark %} ets-ss--dark{% endif %}{% if section.settings.quiet %} ets-ss--quiet{% endif %}" data-ets-ss{% if section.settings.pin %} data-pin{% endif %}{% if section.settings.bare %} data-bare{% endif %} style="--ss-n: {{ stages }}; --ss-len: {{ section.settings.length }};" aria-label="{{ section.settings.label | escape }}">
   <div class="ets-ss__pin">
     {%- if section.settings.video_asset != blank -%}
       <div class="ets-ss__video" aria-hidden="true">
@@ -56,6 +56,7 @@
         </div>
       </div>
     {%- endfor -%}
+    {%- if section.settings.quiet -%}<span class="ets-ss__cue" aria-hidden="true"></span>{%- endif -%}
     <div class="ets-ss__rail" aria-hidden="true"><i data-rail></i></div>
   </div>
 </section>
@@ -107,6 +108,17 @@
   .ets-ss.is-live .ets-ss__stage.is-on { pointer-events: auto; }
   .ets-ss.is-live .ets-ss__stage.is-on .ets-ss__copy { opacity: 1; transform: none; visibility: visible;
     transition: opacity .55s var(--ets-ease-out) .1s, transform .55s var(--ets-ease-out) .1s, visibility 0s; }
+  /* Quiet start: only the picture until the visitor scrolls; then the first words rise in. A thin line hints at scrolling. */
+  .ets-ss__cue { display: none; }
+  .ets-ss--quiet.is-live .ets-ss__stage::after { transition: opacity .5s var(--ets-ease-out); }
+  .ets-ss--quiet.is-live:not(.is-started) .ets-ss__stage.is-first::after { opacity: 0; }
+  .ets-ss--quiet.is-live:not(.is-started) .ets-ss__stage.is-on .ets-ss__copy { opacity: 0; transform: translateY(26px); visibility: hidden; }
+  .ets-ss--quiet.is-live .ets-ss__cue { display: block; position: absolute; z-index: 3; left: 50%; bottom: 26px; width: 1px; height: 46px; overflow: hidden; background: rgba(255, 255, 255, .28); transition: opacity .3s var(--ets-ease-out); }
+  .ets-ss--quiet.is-live .ets-ss__cue::after { content: ""; position: absolute; inset: 0; background: #fff; animation: ets-ss-cue 1.8s cubic-bezier(.6, 0, .2, 1) infinite; }
+  .ets-ss--quiet.is-live:not(.ets-ss--dark) .ets-ss__cue { background: rgba(21, 33, 58, .2); }
+  .ets-ss--quiet.is-live:not(.ets-ss--dark) .ets-ss__cue::after { background: #15213a; }
+  .ets-ss--quiet.is-live.is-started .ets-ss__cue { opacity: 0; }
+  @keyframes ets-ss-cue { 0% { transform: translateY(-100%); } 60%, 100% { transform: translateY(100%); } }
   .ets-ss.is-live.has-video .ets-ss__video { display: block; z-index: 0; }
   .ets-ss.is-live.has-video .ets-ss__stage:not(.is-still) .ets-ss__img { display: none; }
   /* "Own picture" stages after the clip: their photo dissolves in over the last video frame, with its own haze. */
@@ -174,6 +186,7 @@
       var r = root.getBoundingClientRect(), span = r.height - innerHeight;
       var p = span > 0 ? clamp((top - r.top) / span) : 0, t = p * (n - 1);
       if (bare && (r.top < -8) !== was) { was = r.top < -8; document.documentElement.classList.toggle('ets-ss-scrolled', was); }   // tuck the top notice bar away once scrolling starts
+      root.classList.toggle('is-started', r.top < top - 8);   // "quiet start" shows the first words from here
       root.style.setProperty('--p', p.toFixed(4));
       for (var i = 1; i < n; i++) {                       // stage i fades in over the second half of the step before it
         var o = clamp((t - (i - 1) - (stages[i].hasAttribute('data-still') ? .12 : .35)) / .5);   // own-picture stages start sooner, so the picture is mostly in when the words change
@@ -202,6 +215,7 @@
     { "type": "checkbox", "id": "pin", "label": "Pin and play on scroll", "default": true, "info": "Off: plain full-screen panels, one under the other." },
     { "type": "checkbox", "id": "bare", "label": "Hide the big menu on this page", "default": false, "info": "Only the logo, Menu button and cart float over the picture. Search and the menu links stay in the Menu drawer." },
     { "type": "checkbox", "id": "dark", "label": "The picture is dark", "default": false, "info": "Switches the words to white." },
+    { "type": "checkbox", "id": "quiet", "label": "Start with no words", "default": false, "info": "With \"Pin and play on scroll\": the page opens on the picture alone and the first words appear when the visitor starts to scroll." },
     { "type": "checkbox", "id": "quiet_footer", "label": "Quiet footer on this page", "default": false, "info": "Hides the footer's big quote line, the newsletter sign-up and Recently viewed on pages that use this section." },
     { "type": "image_picker", "id": "menu_image", "label": "Photo shown inside the menu", "info": "Used with \"Hide the big menu\". Shown beside the menu links on wide screens." },
     { "type": "range", "id": "length", "label": "Scroll distance per stage", "min": 50, "max": 150, "step": 10, "unit": "%", "default": 90, "info": "Percent of the screen height. Shorter gets visitors to the products sooner." }
