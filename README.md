@@ -129,7 +129,11 @@ shows as plain stacked panels; if the video cannot load it fades between the sta
   shows on every theme at once: the menu, the collection chips and the departments index.
 - **Same draft: empty cart.** The "Your cart is empty" screen is one glossy glass card (large serif title, log-in line, dark
   glass "Continue shopping" button with a highlight) on a warm glow, in `assets/ets-minimal.css`.
-- **Same draft: fewer trade prompts (owner: "too many apply for trade buttons, keep only in menu").** `ets-minimal.css` hides
+- **The owner published "Services page (draft)" (145836933183) on 2 Dec 2026**; it is the live theme, with everything above.
+- **Draft waiting to be published: "ETS 2026 – Next changes (draft)" (id 145838506047)**, a copy of the live theme plus the
+  trade-prompt change below. Preview: `https://excellenttilingservices.com/?preview_theme_id=145838506047`. To go live:
+  Online Store -> Themes -> "ETS 2026 – Next changes (draft)" -> Publish.
+- **On that draft: fewer trade prompts (owner: "too many apply for trade buttons, keep only in menu").** `ets-minimal.css` hides
   the top-bar "Trade account" link, the product page "Builder or tradie? Apply" note, the navy trade band (cart and classic
   home) and the footer column trade links, each only where the block links to the trade application page. The Menu still has
   "Trade" and "Apply for a trade account", and `/pages/trade-account` itself is unchanged.
