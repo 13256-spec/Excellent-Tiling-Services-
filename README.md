@@ -151,6 +151,12 @@ shows as plain stacked panels; if the video cannot load it fades between the sta
   `ets-scroll-story.liquid` has two new stage settings: "Show this stage's own picture" (stages after the clip; the video
   only covers the stages before them, and the 05 / 05 counter counts only those) and "Opposite word colour" (ink words on
   a light photo inside a dark story). The Bathroomware stage now uses the golden bathroom photo. Up to 12 stages.
+- **On that draft: footer rebuilt after the concept the owner picked ("i liked this idea", "except keep our logo", keep the
+  social icons).** Replaces the first slim pass in `ets-minimal.css`, still CSS only: italic serif quote line with a small
+  pale "Get a free quote" pill; from 1200px wide the logo/contact/social, Shop (two short columns), Help & services and
+  Showroom columns sit on the left and the sign-up (small capitals line, soft pill field, brass Subscribe) on the right
+  behind a thin brass line; small-capitals legal strip with bar separators. Height at 1440 wide is about 295px
+  (was 1,178px); on a phone about 834px (was 1,646px).
 - **On that draft: fewer trade prompts (owner: "too many apply for trade buttons, keep only in menu").** `ets-minimal.css` hides
   the top-bar "Trade account" link, the product page "Builder or tradie? Apply" note, the navy trade band (cart and classic
   home) and the footer column trade links, each only where the block links to the trade application page. The Menu still has

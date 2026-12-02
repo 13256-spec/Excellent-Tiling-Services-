@@ -279,10 +279,10 @@ html body footer .ets.ets-sec--ink .ets-ftr__base :is(span, a) { font-size: 10.5
 html body footer .ets.ets-sec--ink .ets-ftr__base li::before { content: "|"; margin-inline: 12px; font-size: 10.5px; color: #15213a; }
 @media (min-width: 1200px) {
   /* one band: columns on the left, sign-up on the right */
-  html body footer .ets.ets-sec--ink > .ets-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 290px; column-gap: 32px; align-items: start; }
+  html body footer .ets.ets-sec--ink > .ets-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 330px; column-gap: 28px; align-items: start; }
   html body footer .ets.ets-sec--ink .ets-ftr__cta, html body footer .ets.ets-sec--ink .ets-ftr__base { grid-column: 1 / -1; }
   html body footer .ets.ets-sec--ink .ets-ftr__grid { grid-column: 1; grid-row: 2; grid-template-columns: max-content 2.1fr 1fr 1.2fr; column-gap: 24px; }
-  html body footer .ets.ets-sec--ink .ets-ftr__news { grid-column: 2; grid-row: 2; align-self: stretch; margin-block: 10px 16px; padding-left: 32px; border-left: 1px solid #9c7744; }
+  html body footer .ets.ets-sec--ink .ets-ftr__news { grid-column: 2; grid-row: 2; align-self: stretch; margin-block: 10px 16px; padding-left: 28px; border-left: 1px solid #9c7744; }
   html body footer .ets.ets-sec--ink .ets-ftr__grid nav:first-of-type ul { grid-template-columns: auto auto; justify-content: start; column-gap: 16px; }   /* the long Shop list in two short columns */
   html body footer .ets.ets-sec--ink .ets-ftr__grid nav :is(li, a) { white-space: nowrap; }
   html body footer .ets.ets-sec--ink .ets-ftr__grid :is(li, li a, div > a) { font-size: 13px; }
