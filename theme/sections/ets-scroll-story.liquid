@@ -95,16 +95,22 @@
   .ets-ss.is-live.has-video .ets-ss__img { display: none; }
   .ets-ss.is-live .ets-ss__rail { display: block; position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(21, 33, 58, .1); }
   .ets-ss.is-live .ets-ss__rail i { display: block; height: 100%; background: #15213a; transform-origin: 0 50%; transform: scaleX(var(--p, 0)); }
+  @media (min-width: 750px) {
+    .ets-ss__copy.ets-wrap { padding-left: calc(var(--ets-gutter) + 44px); }   /* clears the floating app buttons on the left edge */
+  }
   @media (max-width: 749px) {
-    .ets-ss__stage::after { inset: 45% 0 0 0; background: linear-gradient(180deg, rgba(250, 246, 238, 0) 0%, rgba(250, 246, 238, .82) 62%); }
-    .ets-ss__copy { padding-bottom: 34px; }
-    .ets-ss a.ets-ss__btn { min-height: 48px; padding: 0 22px; margin-top: 20px; }
+    /* Phones: words go at the top, over the plain ceiling of the tall clip, clear of the chat and app buttons at the bottom. */
+    .ets-ss__stage { align-items: flex-start; }
+    .ets-ss__stage::after { inset: 0 0 52% 0; background: linear-gradient(0deg, rgba(250, 246, 238, 0) 0%, rgba(250, 246, 238, .8) 55%); }
+    .ets-ss__copy { padding-block: 128px 0; }
+    .ets-ss__title { font-size: clamp(36px, 10.5vw, 46px); }
+    .ets-ss a.ets-ss__btn { min-height: 48px; padding: 0 22px; margin-top: 18px; }
   }
 </style>
 {%- if section.settings.bare -%}
 <style>
   /* Minimal chrome on this page: the header floats over the picture as logo + Menu + cart; search and the menu row live in the drawer. */
-  #header-group { position: fixed; top: 0; left: 0; right: 0; pointer-events: none; }
+  #header-group { position: fixed; top: 0 !important; left: 0; right: 0; pointer-events: none; }   /* the theme parks it at -38px to tuck the notice bar away */
   #header-group .ets-topbar, #header-group .ets-hdr__bar > *, #header-group .ets-drawer, #header-group .ets-scrim { pointer-events: auto; }
   #header-group .ets-hdr { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; border: 0; box-shadow: none; }
   #header-group .ets-search, #header-group .ets-nav { display: none; }
