@@ -43,6 +43,17 @@ shows as plain stacked panels; if the video cannot load it fades between the sta
 - Checked in a headless browser at 1440 and 390 wide: no Liquid or script errors, the right video loads and follows the scroll,
   captions and buttons change, nine sections render. Not yet checked on a real iPhone. The "Shop Best Sellers" app bubble
   (bottom left) overlaps the caption panel.
+- **Third pass, same day (owner: "full screen, minimalistic, redone completely"; he chose: hide the big menu, headline + one
+  button, a few big panels, home page first).** The section is now "ETS story panels": captions are a counter, a large serif
+  headline and one button straight on the picture (soft light haze, no panel; on phones the words sit at the top, clear of the
+  chat buttons). New setting "Hide the big menu on this page": the header floats as logo + Menu + cart pills, search and the
+  menu row stay in the drawer, and the notice bar tucks away once scrolling starts (the theme parks `#header-group` at -38px,
+  so the section sets `top: 0 !important`). New setting "Pin and play on scroll": off gives plain full-screen panels.
+  `index.scroll.json` is now: scroll story (5 stages) -> four full-screen panels (Tiles, Bathroomware, Tools and adhesives,
+  Or let us build it) -> product tabs "In the range" -> footer. Trust strip, departments grid, tile ranges, trade band,
+  delivery cards and FAQ are off this home layout (their own pages remain). Tools panel photo is a Higgsfield illustration
+  (job f5441260, `ets-home-tools-golden.jpg`). Files saved by `fileCreate` end in `.jpg` even when asked for `.jpeg`.
+  Draft files are pushed with `themeFilesUpsert` body type URL pointing at this public repo's raw file at a commit.
 - Next, if the owner likes it: copy `index.scroll.json` over `templates/index.json` on the draft, then publish.
 
 ## Product page tidy: mosaics per sheet, "Why shop with us" removed, FAQ + warranty merged (16–17 Nov 2026, draft theme, waiting to be published)
