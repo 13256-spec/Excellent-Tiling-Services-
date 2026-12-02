@@ -130,7 +130,12 @@ shows as plain stacked panels; if the video cannot load it fades between the sta
 - **Same draft: empty cart.** The "Your cart is empty" screen is one glossy glass card (large serif title, log-in line, dark
   glass "Continue shopping" button with a highlight) on a warm glow, in `assets/ets-minimal.css`.
 - **The owner published "Services page (draft)" (145836933183) on 2 Dec 2026**; it is the live theme, with everything above.
-- **Draft waiting to be published: "ETS 2026 – Next changes (draft)" (id 145838506047)**, a copy of the live theme plus the
+- **The owner published "Next changes (draft)" (145838506047) on 2 Dec 2026**; it is the live theme, with everything in
+  the "On that draft" entries below.
+- **Draft waiting to be published: "ETS 2026 – Logo spacing (draft)" (id 145839587391)**, a copy of the live theme plus
+  24px of room to the right of the logo inside its header pill (owner: "that ending s needs some space"). Preview:
+  `https://excellenttilingservices.com/?preview_theme_id=145839587391`. To go live: Online Store -> Themes -> that draft -> Publish.
+- **Earlier draft, now live: "ETS 2026 – Next changes (draft)" (id 145838506047)**, a copy of the live theme plus the
   trade-prompt change below. Preview: `https://excellenttilingservices.com/?preview_theme_id=145838506047`. To go live:
   Online Store -> Themes -> "ETS 2026 – Next changes (draft)" -> Publish.
 - **On that draft: cart behaviour (owner: "feels unnatural and weird").** Tapping "Add to cart" did nothing visible: the
