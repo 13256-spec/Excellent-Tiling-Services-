@@ -15,7 +15,7 @@
     imagesrcset="{{ first.settings.image | image_url: width: 750 }} 750w, {{ first.settings.image | image_url: width: 1100 }} 1100w, {{ first.settings.image | image_url: width: 1500 }} 1500w, {{ first.settings.image | image_url: width: 1920 }} 1920w, {{ first.settings.image | image_url: width: 2400 }} 2400w"
     imagesizes="100vw">
 {%- endif -%}
-<section class="ets ets-ss" data-ets-ss{% if section.settings.pin %} data-pin{% endif %}{% if section.settings.bare %} data-bare{% endif %} style="--ss-n: {{ stages }}; --ss-len: {{ section.settings.length }};" aria-label="{{ section.settings.label | escape }}">
+<section class="ets ets-ss{% if section.settings.dark %} ets-ss--dark{% endif %}" data-ets-ss{% if section.settings.pin %} data-pin{% endif %}{% if section.settings.bare %} data-bare{% endif %} style="--ss-n: {{ stages }}; --ss-len: {{ section.settings.length }};" aria-label="{{ section.settings.label | escape }}">
   <div class="ets-ss__pin">
     {%- if section.settings.video_asset != blank -%}
       <div class="ets-ss__video" aria-hidden="true">
@@ -75,6 +75,13 @@
   .ets-ss__btn:focus-visible { outline: 2px solid #9c7744; outline-offset: 3px; }
   .ets-ss__pictured { margin: 16px 0 0; font-size: 12px; color: var(--ets-ink-soft, #3a4556); }
   .ets-ss__rail { display: none; }
+  /* Dark pictures: white words and a dark haze instead of ink words on a light haze. */
+  .ets-ss--dark .ets-ss__title, .ets-ss--dark .ets-ss__text, .ets-ss--dark .ets-ss__count, .ets-ss--dark .ets-ss__pictured { color: #fff; }
+  .ets-ss--dark .ets-ss__text { color: rgba(255, 255, 255, .86); }
+  .ets-ss--dark .ets-ss__stage::after { background: radial-gradient(120% 100% at 0% 100%, rgba(10, 14, 22, .72) 0%, rgba(10, 14, 22, .32) 40%, rgba(10, 14, 22, 0) 70%); }
+  .ets-ss--dark.is-live .ets-ss__rail { background: rgba(255, 255, 255, .18); }
+  .ets-ss--dark.is-live .ets-ss__rail i { background: #fff; }
+  @media (max-width: 749px) { .ets-ss--dark .ets-ss__stage::after { background: linear-gradient(0deg, rgba(10, 14, 22, 0) 0%, rgba(10, 14, 22, .7) 60%); } }
 
   /* Pinned layout: switched on by the script below. --ss-top is the height of a sticky header (0 when the big menu is hidden). */
   .ets-ss.is-live { height: calc(100vh + var(--ss-n) * var(--ss-len) * 1vh); }
@@ -180,6 +187,7 @@
     { "type": "text", "id": "video_asset_mobile", "label": "Scroll video (phones, tall)", "info": "A 9:16 version of the same clip. Leave empty to use the wide one." },
     { "type": "checkbox", "id": "pin", "label": "Pin and play on scroll", "default": true, "info": "Off: plain full-screen panels, one under the other." },
     { "type": "checkbox", "id": "bare", "label": "Hide the big menu on this page", "default": false, "info": "Only the logo, Menu button and cart float over the picture. Search and the menu links stay in the Menu drawer." },
+    { "type": "checkbox", "id": "dark", "label": "The picture is dark", "default": false, "info": "Switches the words to white." },
     { "type": "checkbox", "id": "quiet_footer", "label": "Quiet footer on this page", "default": false, "info": "Hides the footer's big quote line, the newsletter sign-up and Recently viewed on pages that use this section." },
     { "type": "image_picker", "id": "menu_image", "label": "Photo shown inside the menu", "info": "Used with \"Hide the big menu\". Shown beside the menu links on wide screens." },
     { "type": "range", "id": "length", "label": "Scroll distance per stage", "min": 50, "max": 150, "step": 10, "unit": "%", "default": 90, "info": "Percent of the screen height. Shorter gets visitors to the products sooner." }
