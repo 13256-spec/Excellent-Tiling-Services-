@@ -239,43 +239,56 @@ html body footer .ets-ftr__grid li:has(> a[href*="trade-account"]) { display: no
 #cart-drawer .ets-closure strong { font-size: 13px; line-height: 1.4; margin: 0; font-weight: 600; }
 #cart-drawer .ets-closure svg { width: 18px; height: 18px; }
 
-/* ---------- Slim footer (owner: "shorter, skinnier, sleeker") ---------- */
-html body footer .ets.ets-sec--ink .ets-ftr__cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding-block: 26px 22px; }
-html body footer .ets.ets-sec--ink .ets-ftr__cta .ets-h2 { max-width: none; font-size: clamp(24px, 2.6vw, 36px); line-height: 1.05; }
-html body footer .ets.ets-sec--ink .ets-ftr__cta .ets-h2 br { display: none; }
-html body footer .ets.ets-sec--ink .ets-ftr__cta .ets-btn { min-height: 42px; padding: 0 20px; font-size: 13.5px; }
-html body footer .ets.ets-sec--ink .ets-ftr__news { gap: 10px 32px; padding-block: 14px; }
-html body footer .ets.ets-sec--ink .ets-ftr__news-title { font-size: clamp(17px, 1.5vw, 20px); }
-html body footer .ets.ets-sec--ink .ets-news :is(p, small) { display: none; }
-html body footer .ets.ets-sec--ink .ets-news input[type="email"] { min-height: 40px; height: 40px; padding-block: 0; font-size: 14px; border-radius: 999px; }
-html body footer .ets.ets-sec--ink .ets-news button { min-height: 40px; height: 40px; padding: 0 18px; font-size: 12.5px; }
-html body footer .ets.ets-sec--ink .ets-ftr__grid { gap: 20px 32px; padding-block: 26px 22px; }
-html body footer .ets.ets-sec--ink .ets-ftr__brand .ets-logo img { width: 30px; height: auto; }
-html body footer .ets.ets-sec--ink .ets-ftr__brand .ets-logo__text strong { font-size: 14px; }
-html body footer .ets.ets-sec--ink .ets-ftr__contact { gap: 2px; margin-top: 12px; }
-html body footer .ets.ets-sec--ink .ets-ftr__contact strong { font-size: 16px; }
-html body footer .ets.ets-sec--ink .ets-ftr__social { margin-top: 10px; gap: 6px; }
-html body footer .ets.ets-sec--ink .ets-ftr__social a { width: 32px; height: 32px; }
-html body footer .ets.ets-sec--ink .ets-ftr__grid h3 { margin: 0 0 8px; font-size: 10.5px; }
-html body footer .ets.ets-sec--ink .ets-ftr__grid ul { display: grid; gap: 0; margin: 0; padding: 0; }
-html body footer .ets.ets-sec--ink .ets-ftr__grid li { margin: 0; padding: 0; font-size: 13px; line-height: 1.35; }
-html body footer .ets.ets-sec--ink .ets-ftr__grid :is(li a, div > a) { display: inline-block; min-height: 0; padding: 4px 0; font-size: 13px; line-height: 1.35; }
-html body footer .ets.ets-sec--ink .ets-ftr__grid li { min-height: 0; }
+/* ---------- Slim footer, after the Higgsfield concept the owner picked (job 0db49d3c): italic line + small quote pill,
+   link columns on the left, sign-up behind a thin brass line on the right, small-capitals legal strip. No markup changed. ---------- */
 html body footer .ets.ets-sec--ink.ets-ftr { padding-block: 0; }
-html body footer .ets.ets-sec--ink .ets-ftr__base ul { gap: 4px 14px; }
+html body footer .ets.ets-sec--ink .ets-ftr__cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; padding-block: 18px 14px; border: 0; }
+html body footer .ets.ets-sec--ink .ets-ftr__cta .ets-h2 { max-width: none; font: italic 400 clamp(24px, 2.3vw, 32px)/1.1 var(--ets-serif); letter-spacing: -.01em; }
+html body footer .ets.ets-sec--ink .ets-ftr__cta .ets-h2 br { display: none; }
+html body footer .ets.ets-sec--ink .ets-ftr__cta .ets-h2 em { color: inherit; }
+html body footer .ets.ets-sec--ink .ets-ftr__cta .ets-btn { min-height: 34px; padding: 0 18px; border-radius: 999px; background: rgba(21, 33, 58, .06); box-shadow: inset 0 0 0 1px rgba(21, 33, 58, .08);
+  -webkit-backdrop-filter: none; backdrop-filter: none; font: 600 11.5px/1 var(--ets-sans); letter-spacing: .12em; text-transform: uppercase; }
+html body footer .ets.ets-sec--ink .ets-ftr__cta .ets-btn, html body footer .ets.ets-sec--ink .ets-ftr__cta .ets-btn * { color: #15213a !important; }
+html body footer .ets.ets-sec--ink .ets-ftr__cta .ets-btn:hover { background: rgba(21, 33, 58, .12); }
+html body footer .ets.ets-sec--ink .ets-ftr__grid { gap: 14px 32px; padding-block: 10px 16px; border: 0; }
+html body footer .ets.ets-sec--ink .ets-ftr__brand .ets-logo { display: none; }
+html body footer .ets.ets-sec--ink .ets-ftr__brand::before { content: "Contact"; display: block; margin: 0 0 6px; font: 700 11.5px/1 var(--ets-sans); letter-spacing: .14em; text-transform: uppercase; color: #15213a; }
+html body footer .ets.ets-sec--ink .ets-ftr__contact { gap: 0; margin: 0; }
+html body footer .ets.ets-sec--ink .ets-ftr__contact strong { font-size: 13.5px; font-weight: 600; }
+html body footer .ets.ets-sec--ink .ets-ftr__social { margin-top: 6px; gap: 4px; }
+html body footer .ets.ets-sec--ink .ets-ftr__social a { width: 28px; height: 28px; box-shadow: none; border: 0; margin-left: -6px; }
+html body footer .ets.ets-sec--ink .ets-ftr__social svg { width: 15px; height: 15px; }
+html body footer .ets.ets-sec--ink .ets-ftr__grid h3 { margin: 0 0 6px; font-size: 11.5px; }
+html body footer .ets.ets-sec--ink .ets-ftr__grid ul { display: grid; gap: 0; margin: 0; padding: 0; }
+html body footer .ets.ets-sec--ink .ets-ftr__grid li { min-height: 0; margin: 0; padding: 0; font-size: 13.5px; line-height: 1.3; color: #15213a; }
+html body footer .ets.ets-sec--ink .ets-ftr__grid :is(li a, div > a) { display: inline-block; min-height: 0; padding: 1.5px 0; font-size: 13.5px; line-height: 1.3; color: #15213a; }
+html body footer .ets.ets-sec--ink .ets-ftr__news { display: block; padding: 0; border: 0; background: none; }
+html body footer .ets.ets-sec--ink .ets-ftr__news-title { margin: 0 0 10px; font: 600 11.5px/1.3 var(--ets-sans); letter-spacing: .14em; text-transform: uppercase; }
+html body footer .ets.ets-sec--ink .ets-ftr__news-title em { font-style: normal; color: #9c7744; }
+html body footer .ets.ets-sec--ink .ets-news :is(p, small) { display: none; }
+html body footer .ets.ets-sec--ink .ets-news .ets-news__row { display: flex; gap: 6px; align-items: center; }
+html body footer .ets.ets-sec--ink .ets-news input[type="email"] { flex: 1; min-width: 0; min-height: 34px; height: 34px; padding: 0 16px; border: 0; border-radius: 999px; background: rgba(21, 33, 58, .06); font-size: 13.5px; }
+html body footer .ets.ets-sec--ink .ets-news button { min-height: 34px; height: 34px; padding: 0 16px; border-radius: 999px; background: #9c7744; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none;
+  font: 700 11px/1 var(--ets-sans); letter-spacing: .12em; text-transform: uppercase; }
+html body footer .ets.ets-sec--ink .ets-news button:hover { background: #866437; }
+html body footer .ets.ets-sec--ink .ets-ftr__base { align-items: center; justify-content: flex-start; gap: 4px 0; padding-block: 10px 12px; border-top: 1px solid rgba(156, 119, 68, .45); }
+html body footer .ets.ets-sec--ink .ets-ftr__base ul { gap: 4px 0; }
 html body footer .ets.ets-sec--ink .ets-ftr__base :is(li, a) { min-height: 0; padding-block: 0; }
-html body footer .ets.ets-sec--ink .ets-ftr__base { gap: 6px 16px; padding-block: 12px 14px; }
-html body footer .ets.ets-sec--ink .ets-ftr__base :is(span, a) { font-size: 11.5px; }
+html body footer .ets.ets-sec--ink .ets-ftr__base :is(span, a) { font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: #15213a; }
+html body footer .ets.ets-sec--ink .ets-ftr__base li::before { content: "|"; margin-inline: 12px; font-size: 10.5px; color: #15213a; }
 @media (min-width: 990px) {
-  html body footer .ets.ets-sec--ink .ets-ftr__grid nav ul { grid-template-columns: 1fr 1fr; column-gap: 20px; }   /* long link lists in two short columns */
-  html body footer .ets.ets-sec--ink .ets-ftr__grid { grid-template-columns: 1fr 1.5fr 1.5fr 1.1fr; }
+  /* one band: columns on the left, sign-up on the right */
+  html body footer .ets.ets-sec--ink > .ets-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 380px); column-gap: 44px; align-items: start; }
+  html body footer .ets.ets-sec--ink .ets-ftr__cta, html body footer .ets.ets-sec--ink .ets-ftr__base { grid-column: 1 / -1; }
+  html body footer .ets.ets-sec--ink .ets-ftr__grid { grid-column: 1; grid-row: 2; grid-template-columns: 1.15fr 1.6fr 1.6fr 1.25fr; }
+  html body footer .ets.ets-sec--ink .ets-ftr__news { grid-column: 2; grid-row: 2; align-self: stretch; margin-block: 10px 16px; padding-left: 44px; border-left: 1px solid #9c7744; }
+  html body footer .ets.ets-sec--ink .ets-ftr__grid nav ul { grid-template-columns: 1fr 1fr; column-gap: 16px; }
 }
 @media (max-width: 989px) {
-  html body footer .ets.ets-sec--ink .ets-ftr__grid :is(li a, div > a) { padding: 6px 0; }
-  html body footer .ets.ets-sec--ink .ets-ftr__cta { padding-block: 22px 16px; }
-  html body footer .ets.ets-sec--ink .ets-ftr__grid { grid-template-columns: 1fr 1fr; gap: 18px 20px; }
-  html body footer .ets.ets-sec--ink .ets-ftr__grid > :last-child { grid-column: 1 / -1; }
-  html body footer .ets.ets-sec--ink .ets-ftr__brand { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
-  html body footer .ets.ets-sec--ink .ets-ftr__contact, html body footer .ets.ets-sec--ink .ets-ftr__social { margin-top: 0; }
-  html body footer .ets.ets-sec--ink .ets-ftr__grid > :last-child ul { grid-template-columns: 1fr 1fr; column-gap: 20px; }
+  html body footer .ets.ets-sec--ink .ets-ftr__cta { padding-block: 18px 12px; }
+  html body footer .ets.ets-sec--ink .ets-ftr__news { padding-block: 12px 14px; border-top: 1px solid rgba(21, 33, 58, .12); }
+  html body footer .ets.ets-sec--ink .ets-ftr__grid { grid-template-columns: 1fr 1fr; gap: 14px 20px; padding-block: 6px 16px; }
+  html body footer .ets.ets-sec--ink .ets-ftr__grid :is(li a, div > a) { padding: 4px 0; }
+  html body footer .ets.ets-sec--ink .ets-ftr__brand, html body footer .ets.ets-sec--ink .ets-ftr__grid > :last-child { grid-column: auto; }
+  html body footer .ets.ets-sec--ink .ets-ftr__grid nav:first-of-type { grid-row: span 2; }
 }
