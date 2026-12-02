@@ -72,7 +72,14 @@ shows as plain stacked panels; if the video cannot load it fades between the sta
   the home preview the header floats as two glass pills. Checked at 1440 and 390 wide on home, /collections/tiles, a product,
   cart, FAQs and the quote page: no Liquid or script errors. Collection chips, filters, product gallery and forms keep their
   existing layout; the navy trade band is unchanged.
-- Next, if the owner likes it: copy `index.scroll.json` over `templates/index.json` on the draft, then publish.
+- **Published by the owner, 2 Dec 2026 about 13:58 UTC:** theme 145834770495 "Scroll story home" is now the LIVE theme (the old
+  live theme "Tiles per box" 145381228607 is unpublished and is the way back). Live therefore has the slim header, new menu,
+  paper footer and glass buttons on every page, but its home page is still the old layout, because the scroll story was only on
+  `index.scroll.json` (`/?view=scroll`).
+- **Draft waiting to be published: "ETS 2026 – New home page (draft)" (id 145836736575)**, a copy of the live theme with
+  `templates/index.json` = the scroll story layout (old home kept as `templates/index.classic.json`, reachable at
+  `/?view=classic`). Preview: `https://excellenttilingservices.com/?preview_theme_id=145836736575`. To go live: Shopify admin ->
+  Online Store -> Themes -> "ETS 2026 – New home page (draft)" -> Publish.
 
 ## Product page tidy: mosaics per sheet, "Why shop with us" removed, FAQ + warranty merged (16–17 Nov 2026, draft theme, waiting to be published)
 
