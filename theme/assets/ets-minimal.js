@@ -15,3 +15,10 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && root.classList.contains('ets-search-open')) { set(false); btn.focus(); } });
   document.addEventListener('click', function (e) { if (!form.contains(e.target) && !btn.contains(e.target)) set(false); });
 })();
+
+/* "Add to cart" slides the cart panel open, so the tap visibly does something (same as the theme setting
+   "Add to cart auto-opens drawer", kept on here so a settings reset cannot turn it off). */
+(function () {
+  function on() { var c = document.querySelector('cart-drawer-component'); if (c) c.setAttribute('auto-open', ''); }
+  on(); document.addEventListener('DOMContentLoaded', on); document.addEventListener('cart:update', on, true);
+})();

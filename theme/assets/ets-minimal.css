@@ -232,3 +232,9 @@ html body #header-group .ets-topbar__trade,
 html body main .ets-trade-note:has(a[href*="trade-account"]),
 html body main .shopify-section:has(> .ets-trade-band a[href*="trade-account"]),
 html body footer .ets-ftr__grid li:has(> a[href*="trade-account"]) { display: none !important; }
+
+/* ---------- Cart panel: the closure note is one line, so the total and Check out show without scrolling ---------- */
+#cart-drawer .ets-closure { padding: 10px 14px; margin: 0 0 8px; box-shadow: none; border-left-width: 3px; }
+#cart-drawer .ets-closure p { font-size: 0; line-height: 0; } /* full wording stays on the product page and top bar */
+#cart-drawer .ets-closure strong { font-size: 13px; line-height: 1.4; margin: 0; font-weight: 600; }
+#cart-drawer .ets-closure svg { width: 18px; height: 18px; }

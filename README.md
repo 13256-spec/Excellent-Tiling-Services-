@@ -133,6 +133,10 @@ shows as plain stacked panels; if the video cannot load it fades between the sta
 - **Draft waiting to be published: "ETS 2026 – Next changes (draft)" (id 145838506047)**, a copy of the live theme plus the
   trade-prompt change below. Preview: `https://excellenttilingservices.com/?preview_theme_id=145838506047`. To go live:
   Online Store -> Themes -> "ETS 2026 – Next changes (draft)" -> Publish.
+- **On that draft: cart behaviour (owner: "feels unnatural and weird").** Tapping "Add to cart" did nothing visible: the
+  item was added but no panel opened. `ets-minimal.js` now marks the cart panel to open on every add, and `ets-minimal.css`
+  shrinks the Christmas closure note inside the panel to its one headline so the total and Check out show without scrolling
+  (full wording stays on the product page and top bar). Checked at phone and 1440 widths.
 - **On that draft: fewer trade prompts (owner: "too many apply for trade buttons, keep only in menu").** `ets-minimal.css` hides
   the top-bar "Trade account" link, the product page "Builder or tradie? Apply" note, the navy trade band (cart and classic
   home) and the footer column trade links, each only where the block links to the trade application page. The Menu still has
