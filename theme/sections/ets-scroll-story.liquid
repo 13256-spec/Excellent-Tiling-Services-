@@ -8,6 +8,12 @@
 {%- liquid
   assign stages = section.blocks.size
   assign first = section.blocks.first
+  assign counted = 0
+  for block in section.blocks
+    unless block.settings.still
+      assign counted = counted | plus: 1
+    endunless
+  endfor
 -%}
 {%- if first.settings.image != blank -%}
   <link rel="preload" as="image" fetchpriority="high"
@@ -23,7 +29,7 @@
       </div>
     {%- endif -%}
     {%- for block in section.blocks -%}
-      <div class="ets-ss__stage{% if forloop.first %} is-first is-on{% endif %}" data-stage {{ block.shopify_attributes }}>
+      <div class="ets-ss__stage{% if forloop.first %} is-first is-on{% endif %}{% if block.settings.still %} is-still{% endif %}{% if block.settings.invert %} is-invert{% endif %}" data-stage{% if block.settings.still %} data-still{% endif %} {{ block.shopify_attributes }}>
         <div class="ets-ss__img">
           {%- if block.settings.image != blank -%}
             {%- if forloop.first -%}
@@ -36,7 +42,7 @@
           {%- endif -%}
         </div>
         <div class="ets-wrap ets-ss__copy">
-          {%- if section.settings.pin and section.blocks.size > 1 -%}<p class="ets-ss__count" aria-hidden="true">{{ forloop.index | prepend: '0' | slice: -2, 2 }} / {{ forloop.length | prepend: '0' | slice: -2, 2 }}</p>{%- endif -%}
+          {%- if section.settings.pin and counted > 1 -%}{%- unless block.settings.still -%}<p class="ets-ss__count" aria-hidden="true">{{ forloop.index | prepend: '0' | slice: -2, 2 }} / {{ counted | prepend: '0' | slice: -2, 2 }}</p>{%- endunless -%}{%- endif -%}
           {%- if forloop.first and section.index == 1 -%}
             <h1 class="ets-ss__title">{{ block.settings.heading }}</h1>
           {%- else -%}
@@ -82,6 +88,11 @@
   .ets-ss--dark.is-live .ets-ss__rail { background: rgba(255, 255, 255, .18); }
   .ets-ss--dark.is-live .ets-ss__rail i { background: #fff; }
   @media (max-width: 749px) { .ets-ss--dark .ets-ss__stage::after { background: linear-gradient(0deg, rgba(10, 14, 22, 0) 0%, rgba(10, 14, 22, .7) 60%); } }
+  /* A light photo inside a dark story: back to ink words on the light haze. */
+  .ets-ss--dark .is-invert .ets-ss__title, .ets-ss--dark .is-invert .ets-ss__count, .ets-ss--dark .is-invert .ets-ss__pictured { color: var(--ets-ink, #15213a); }
+  .ets-ss--dark .is-invert .ets-ss__text { color: var(--ets-ink-soft, #3a4556); }
+  .ets-ss--dark .ets-ss__stage.is-invert::after { background: radial-gradient(120% 100% at 0% 100%, rgba(250, 246, 238, .78) 0%, rgba(250, 246, 238, .35) 38%, rgba(250, 246, 238, 0) 68%); }
+  @media (max-width: 749px) { .ets-ss--dark .ets-ss__stage.is-invert::after { background: linear-gradient(0deg, rgba(250, 246, 238, 0) 0%, rgba(250, 246, 238, .8) 55%); } }
 
   /* Pinned layout: switched on by the script below. --ss-top is the height of a sticky header (0 when the big menu is hidden). */
   .ets-ss.is-live { height: calc(100vh + var(--ss-n) * var(--ss-len) * 1vh); }
@@ -97,7 +108,10 @@
   .ets-ss.is-live .ets-ss__stage.is-on .ets-ss__copy { opacity: 1; transform: none; visibility: visible;
     transition: opacity .55s var(--ets-ease-out) .1s, transform .55s var(--ets-ease-out) .1s, visibility 0s; }
   .ets-ss.is-live.has-video .ets-ss__video { display: block; z-index: 0; }
-  .ets-ss.is-live.has-video .ets-ss__img { display: none; }
+  .ets-ss.is-live.has-video .ets-ss__stage:not(.is-still) .ets-ss__img { display: none; }
+  /* "Own picture" stages after the clip: their photo dissolves in over the last video frame, with its own haze. */
+  .ets-ss.is-live .ets-ss__stage.is-still .ets-ss__img { z-index: 1; }
+  .ets-ss.is-live .ets-ss__stage.is-still::after { opacity: var(--o, 0); }
   .ets-ss.is-live .ets-ss__rail { display: block; position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(21, 33, 58, .1); }
   .ets-ss.is-live .ets-ss__rail i { display: block; height: 100%; background: #15213a; transform-origin: 0 50%; transform: scaleX(var(--p, 0)); }
   @media (min-width: 750px) {
@@ -134,7 +148,7 @@
     if (!root || !root.hasAttribute('data-pin') || matchMedia('(prefers-reduced-motion: reduce)').matches || (window.Shopify && Shopify.designMode)) return;
     var stages = [].slice.call(root.querySelectorAll('[data-stage]')), n = stages.length;
     if (n < 2) return;
-    var imgs = stages.map(function (s) { return s.querySelector('.ets-ss__img'); });
+    var nv = stages.filter(function (s) { return !s.hasAttribute('data-still'); }).length || n;   // stages the clip covers; "own picture" stages follow it
     var video = root.querySelector('.ets-ss__video video'), on = 0, ticking = false;
     root.classList.add('is-live');
     if (video) {
@@ -163,11 +177,11 @@
       root.style.setProperty('--p', p.toFixed(4));
       for (var i = 1; i < n; i++) {                       // stage i fades in over the second half of the step before it
         var o = clamp((t - (i - 1) - .35) / .5);
-        imgs[i].style.setProperty('--o', (o * o * (3 - 2 * o)).toFixed(3));
+        stages[i].style.setProperty('--o', (o * o * (3 - 2 * o)).toFixed(3));
       }
       var now = Math.min(n - 1, Math.round(t + .05));
       if (now !== on) { stages[on].classList.remove('is-on'); stages[now].classList.add('is-on'); on = now; }
-      if (video && video.duration) { try { video.currentTime = p * (video.duration - .05); } catch (e) {} }
+      if (video && video.duration) { try { video.currentTime = (nv > 1 ? clamp(t / (nv - 1)) : p) * (video.duration - .05); } catch (e) {} }
     }
     function req() { if (!ticking) { ticking = true; requestAnimationFrame(draw); } }
     document.addEventListener('scroll', req, { passive: true, capture: true });   // capture: on desktop the theme scrolls .page-wrapper, not the window
@@ -202,11 +216,13 @@
         { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Start with the tile." },
         { "type": "textarea", "id": "text", "label": "Text" },
         { "type": "text", "id": "btn_1_label", "label": "Button label", "default": "Shop tiles" },
-        { "type": "url", "id": "btn_1_link", "label": "Button link" }
+        { "type": "url", "id": "btn_1_link", "label": "Button link" },
+        { "type": "checkbox", "id": "still", "label": "Show this stage's own picture", "default": false, "info": "For stages after the scroll video: the picture dissolves in over the last frame. Put these stages last." },
+        { "type": "checkbox", "id": "invert", "label": "Opposite word colour on this stage", "default": false, "info": "For a light picture inside a dark story." }
       ]
     }
   ],
-  "max_blocks": 6,
+  "max_blocks": 12,
   "presets": [
     { "name": "ETS scroll story", "blocks": [ { "type": "stage" }, { "type": "stage" }, { "type": "stage" } ] }
   ]

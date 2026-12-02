@@ -238,3 +238,44 @@ html body footer .ets-ftr__grid li:has(> a[href*="trade-account"]) { display: no
 #cart-drawer .ets-closure p { font-size: 0; line-height: 0; } /* full wording stays on the product page and top bar */
 #cart-drawer .ets-closure strong { font-size: 13px; line-height: 1.4; margin: 0; font-weight: 600; }
 #cart-drawer .ets-closure svg { width: 18px; height: 18px; }
+
+/* ---------- Slim footer (owner: "shorter, skinnier, sleeker") ---------- */
+html body footer .ets.ets-sec--ink .ets-ftr__cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding-block: 26px 22px; }
+html body footer .ets.ets-sec--ink .ets-ftr__cta .ets-h2 { max-width: none; font-size: clamp(24px, 2.6vw, 36px); line-height: 1.05; }
+html body footer .ets.ets-sec--ink .ets-ftr__cta .ets-h2 br { display: none; }
+html body footer .ets.ets-sec--ink .ets-ftr__cta .ets-btn { min-height: 42px; padding: 0 20px; font-size: 13.5px; }
+html body footer .ets.ets-sec--ink .ets-ftr__news { gap: 10px 32px; padding-block: 14px; }
+html body footer .ets.ets-sec--ink .ets-ftr__news-title { font-size: clamp(17px, 1.5vw, 20px); }
+html body footer .ets.ets-sec--ink .ets-news :is(p, small) { display: none; }
+html body footer .ets.ets-sec--ink .ets-news input[type="email"] { min-height: 40px; height: 40px; padding-block: 0; font-size: 14px; border-radius: 999px; }
+html body footer .ets.ets-sec--ink .ets-news button { min-height: 40px; height: 40px; padding: 0 18px; font-size: 12.5px; }
+html body footer .ets.ets-sec--ink .ets-ftr__grid { gap: 20px 32px; padding-block: 26px 22px; }
+html body footer .ets.ets-sec--ink .ets-ftr__brand .ets-logo img { width: 30px; height: auto; }
+html body footer .ets.ets-sec--ink .ets-ftr__brand .ets-logo__text strong { font-size: 14px; }
+html body footer .ets.ets-sec--ink .ets-ftr__contact { gap: 2px; margin-top: 12px; }
+html body footer .ets.ets-sec--ink .ets-ftr__contact strong { font-size: 16px; }
+html body footer .ets.ets-sec--ink .ets-ftr__social { margin-top: 10px; gap: 6px; }
+html body footer .ets.ets-sec--ink .ets-ftr__social a { width: 32px; height: 32px; }
+html body footer .ets.ets-sec--ink .ets-ftr__grid h3 { margin: 0 0 8px; font-size: 10.5px; }
+html body footer .ets.ets-sec--ink .ets-ftr__grid ul { display: grid; gap: 0; margin: 0; padding: 0; }
+html body footer .ets.ets-sec--ink .ets-ftr__grid li { margin: 0; padding: 0; font-size: 13px; line-height: 1.35; }
+html body footer .ets.ets-sec--ink .ets-ftr__grid :is(li a, div > a) { display: inline-block; min-height: 0; padding: 4px 0; font-size: 13px; line-height: 1.35; }
+html body footer .ets.ets-sec--ink .ets-ftr__grid li { min-height: 0; }
+html body footer .ets.ets-sec--ink.ets-ftr { padding-block: 0; }
+html body footer .ets.ets-sec--ink .ets-ftr__base ul { gap: 4px 14px; }
+html body footer .ets.ets-sec--ink .ets-ftr__base :is(li, a) { min-height: 0; padding-block: 0; }
+html body footer .ets.ets-sec--ink .ets-ftr__base { gap: 6px 16px; padding-block: 12px 14px; }
+html body footer .ets.ets-sec--ink .ets-ftr__base :is(span, a) { font-size: 11.5px; }
+@media (min-width: 990px) {
+  html body footer .ets.ets-sec--ink .ets-ftr__grid nav ul { grid-template-columns: 1fr 1fr; column-gap: 20px; }   /* long link lists in two short columns */
+  html body footer .ets.ets-sec--ink .ets-ftr__grid { grid-template-columns: 1fr 1.5fr 1.5fr 1.1fr; }
+}
+@media (max-width: 989px) {
+  html body footer .ets.ets-sec--ink .ets-ftr__grid :is(li a, div > a) { padding: 6px 0; }
+  html body footer .ets.ets-sec--ink .ets-ftr__cta { padding-block: 22px 16px; }
+  html body footer .ets.ets-sec--ink .ets-ftr__grid { grid-template-columns: 1fr 1fr; gap: 18px 20px; }
+  html body footer .ets.ets-sec--ink .ets-ftr__grid > :last-child { grid-column: 1 / -1; }
+  html body footer .ets.ets-sec--ink .ets-ftr__brand { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+  html body footer .ets.ets-sec--ink .ets-ftr__contact, html body footer .ets.ets-sec--ink .ets-ftr__social { margin-top: 0; }
+  html body footer .ets.ets-sec--ink .ets-ftr__grid > :last-child ul { grid-template-columns: 1fr 1fr; column-gap: 20px; }
+}
