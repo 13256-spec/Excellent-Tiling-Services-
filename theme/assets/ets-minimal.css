@@ -338,3 +338,5 @@ html.ets-search-open body #header-group .ets-search { top: 50%; left: calc(var(-
 }
 /* The photo inside the menu shows on every page (it was only set on the home page). Higgsfield still, job from the first bathroom build. */
 :root { --ets-menu-img: url("https://cdn.shopify.com/s/files/1/0683/0292/9983/files/ets-bathroom-build-5-finished-golden.jpg?width=1200"); }
+/* Room after the last letter of the logo inside its pill (owner). !important: the home page section sets the pill padding inline. */
+html body #header-group .ets-hdr__brand { padding-right: 24px !important; }
