@@ -54,6 +54,15 @@ shows as plain stacked panels; if the video cannot load it fades between the sta
   delivery cards and FAQ are off this home layout (their own pages remain). Tools panel photo is a Higgsfield illustration
   (job f5441260, `ets-home-tools-golden.jpg`). Files saved by `fileCreate` end in `.jpg` even when asked for `.jpeg`.
   Draft files are pushed with `themeFilesUpsert` body type URL pointing at this public repo's raw file at a commit.
+- **Fourth pass (owner: "rebuild the menu, the footer and In the range, minimalistic; use Higgsfield for ideas").** Four Higgsfield
+  concept mockups (jobs 8bff0c7c, a9507cea, 7f48c364, ae677ef9) set the direction. New `assets/ets-minimal.css`, loaded by the
+  story section when "Hide the big menu" is on (so home page only for now), restyles the existing markup, nothing rewritten:
+  the Menu drawer becomes a full-screen paper sheet with numbered large serif links, sub-links in a row and one photo (new
+  section setting "Photo shown inside the menu"); the product tabs get a large serif title, text tabs with a brass underline and
+  bare cards; the footer goes from navy to paper with one large line, one button, a one-line newsletter and slim columns
+  (trade button, eyebrow and brand paragraph hidden). On the owner's instruction the line "Pictured: an illustration using
+  products from our range" was removed from the last stage. Other pages still show the old menu and footer until the stylesheet
+  is loaded from `layout/theme.liquid`.
 - Next, if the owner likes it: copy `index.scroll.json` over `templates/index.json` on the draft, then publish.
 
 ## Product page tidy: mosaics per sheet, "Why shop with us" removed, FAQ + warranty merged (16–17 Nov 2026, draft theme, waiting to be published)
