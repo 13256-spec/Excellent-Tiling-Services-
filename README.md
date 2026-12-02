@@ -132,7 +132,11 @@ shows as plain stacked panels; if the video cannot load it fades between the sta
 - **The owner published "Services page (draft)" (145836933183) on 2 Dec 2026**; it is the live theme, with everything above.
 - **The owner published "Next changes (draft)" (145838506047) on 2 Dec 2026**; it is the live theme, with everything in
   the "On that draft" entries below.
-- **Draft waiting to be published: "ETS 2026 – Logo spacing (draft)" (id 145839587391)**, a copy of the live theme plus
+- **The owner published "Logo spacing (draft)" (145839587391) on 2 Dec 2026**; it is the live theme.
+- **Draft waiting to be published: "ETS 2026 – Phone logo spacing (draft)" (id 145839783999)**, a copy of the live theme
+  plus the same room after the logo on phones (the logo pill keeps its width; the tools pill is tighter). Preview:
+  `https://excellenttilingservices.com/?preview_theme_id=145839783999`. To go live: Online Store -> Themes -> that draft -> Publish.
+- **Earlier draft, now live: "ETS 2026 – Logo spacing (draft)" (id 145839587391)**, a copy of the live theme plus
   24px of room to the right of the logo inside its header pill (owner: "that ending s needs some space"). Preview:
   `https://excellenttilingservices.com/?preview_theme_id=145839587391`. To go live: Online Store -> Themes -> that draft -> Publish.
 - **Earlier draft, now live: "ETS 2026 – Next changes (draft)" (id 145838506047)**, a copy of the live theme plus the
