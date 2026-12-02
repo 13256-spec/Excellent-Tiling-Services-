@@ -320,3 +320,21 @@ html.ets-search-open body #header-group .ets-search button[type="submit"]:active
 html.ets-search-open body #header-group .ets-search button[type="submit"] svg { width: 19px; height: 19px; }
 @keyframes ets-search-in { from { opacity: 0; transform: translateX(-50%) translateY(-8px) scale(.98); } to { opacity: 1; transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { html.ets-search-open body #header-group .ets-search { animation: none; } }
+
+/* ---------- Floating glass header on every page (owner, 2 Dec 2026): the logo pill and the tools pill of the home page,
+   instead of a solid bar. The header keeps its place in the page; only the bar behind the pills is gone. ---------- */
+html body #header-group { pointer-events: none; }
+html body #header-group .ets-topbar, html body #header-group .ets-hdr__bar > *, html body #header-group .ets-drawer, html body #header-group .ets-scrim { pointer-events: auto; }
+html body #header-group .ets-hdr { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; border: 0; }
+html body #header-group .ets-hdr__brand, html body #header-group .ets-tools { padding: 6px 12px; border-radius: 999px; background: var(--ets-glass-light);
+  -webkit-backdrop-filter: var(--ets-glass-blur); backdrop-filter: var(--ets-glass-blur); box-shadow: var(--ets-glass-light-edge), 0 0 0 1px rgba(21, 33, 58, .06); }
+/* Search box sits in the header row itself (owner: "see its low"): between the two pills on wide screens, over the row on smaller ones. */
+html.ets-search-open body #header-group .ets-hdr__bar { position: relative; }
+html.ets-search-open body #header-group .ets-search { top: 50%; left: calc(var(--ets-gutter) + 264px); right: auto; width: calc(100% - 2 * var(--ets-gutter) - 666px); max-width: none; transform: translateY(-50%); animation-name: ets-search-in-row; }
+@keyframes ets-search-in-row { from { opacity: 0; transform: translateY(-50%) scale(.96); } to { opacity: 1; transform: translateY(-50%); } }
+@media (max-width: 1099px) {
+  html.ets-search-open body #header-group .ets-search { left: var(--ets-gutter); width: calc(100% - 2 * var(--ets-gutter)); }
+  html.ets-search-open body #header-group .ets-hdr__brand, html.ets-search-open body #header-group .ets-tools { visibility: hidden; }
+}
+/* The photo inside the menu shows on every page (it was only set on the home page). Higgsfield still, job from the first bathroom build. */
+:root { --ets-menu-img: url("https://cdn.shopify.com/s/files/1/0683/0292/9983/files/ets-bathroom-build-5-finished-golden.jpg?width=1200"); }

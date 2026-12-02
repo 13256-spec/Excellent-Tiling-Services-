@@ -166,6 +166,12 @@ shows as plain stacked panels; if the video cannot load it fades between the sta
   44px bar and, on pages with the solid header, page text showed through it (blur does not work inside the already-blurred
   header). Now a 56px solid pill with a highlight, soft shadow, brass focus ring, glossy dark search button and a short
   drop-in motion; CSS at the end of `ets-minimal.css`.
+- **On that draft: glass header everywhere, search in the header row, menu photo everywhere (owner, 2 Dec).** The floating
+  logo pill and tools pill of the home page are now the header on every page (the solid bar behind them is gone; the
+  header still keeps its place in the page). The search box opens inside the header row: between the two pills from
+  1100px wide, over the row on smaller screens ("see its low"). The photo panel inside the menu was empty on every page
+  but the home page; `ets-minimal.css` now sets the golden bathroom still (a Higgsfield image, Files
+  `ets-bathroom-build-5-finished-golden.jpg`) as the default, and a story section's own "Photo shown inside the menu" still wins.
 - **On that draft: fewer trade prompts (owner: "too many apply for trade buttons, keep only in menu").** `ets-minimal.css` hides
   the top-bar "Trade account" link, the product page "Builder or tradie? Apply" note, the navy trade band (cart and classic
   home) and the footer column trade links, each only where the block links to the trade application page. The Menu still has
