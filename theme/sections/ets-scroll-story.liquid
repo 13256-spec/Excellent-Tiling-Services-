@@ -133,8 +133,13 @@
       video.preload = 'auto';
       video.addEventListener('loadeddata', function () { root.classList.add('has-video'); draw(); }, { once: true });
       video.load();
-      var pr = video.play();                              // iPhones only load frames once play() has been called
-      if (pr && pr.then) pr.then(function () { video.pause(); }).catch(function () {});
+      // iPhones only load frames once play() has been called. Stop it straight away and put it back on the frame
+      // the scroll position asks for, or the phone plays the clip through and rests on the last frame.
+      var hold = function () { video.pause(); draw(); };
+      video.addEventListener('playing', hold);
+      video.addEventListener('ended', hold);
+      var pr = video.play();
+      if (pr && pr.then) pr.then(hold).catch(function () {});
     }
     function clamp(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
     var bare = root.hasAttribute('data-bare'), head = bare ? null : document.getElementById('header-group'), top = -1, was = null;

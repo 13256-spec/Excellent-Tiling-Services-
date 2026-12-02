@@ -31,6 +31,12 @@ html body #header-group .ets-hdr { background: rgba(246, 244, 239, .78); -webkit
 html body #header-group .ets-nav { display: none; }
 html body #header-group .ets-hdr__bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 12px; }
 html body #header-group .ets-burger { display: inline-flex; }
+html body #header-group .ets-logo__text :is(strong, small) { white-space: nowrap; }   /* "TILING SERVICES" stays on one line */
+@media (max-width: 749px) {
+  html body #header-group .ets-hdr__bar { gap: 8px; }
+  html body #header-group .ets-tool--call { display: none; }   /* the phone number is in the menu and the notice bar; frees room for the logo */
+  html body #header-group .ets-logo__text small { font-size: 8.5px; letter-spacing: .16em; }
+}
 html body #header-group .ets-search-toggle { display: inline-grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: none; color: #15213a; cursor: pointer; }
 html body #header-group .ets-search-toggle:hover { background: rgba(21, 33, 58, .07); }
 html body #header-group .ets-search-toggle:focus-visible { outline: 2px solid #9c7744; outline-offset: 2px; }
