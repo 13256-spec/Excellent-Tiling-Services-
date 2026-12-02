@@ -16,27 +16,27 @@
   document.addEventListener('click', function (e) { if (!form.contains(e.target) && !btn.contains(e.target)) set(false); });
 })();
 
-/* "Add to cart" slides the cart panel open, so the tap visibly does something (same as the theme setting
-   "Add to cart auto-opens drawer", kept on here so a settings reset cannot turn it off). */
+/* Cart panel behaviour. The theme announces cart changes as "shopify:cart:lines-update" (it used to be "cart:update").
+   1. "Add to cart" slides the panel open, so the tap visibly does something.
+   2. A panel opened by an add closes by itself 4 seconds later unless the customer touches or points at it.
+      A panel the customer opened from the bag icon is never auto-closed.
+   3. The old "cart:update" signal is re-sent so the number on the bag icon (ets-2026.js) keeps up. */
 (function () {
-  function on() { var c = document.querySelector('cart-drawer-component'); if (c) c.setAttribute('auto-open', ''); }
-  on(); document.addEventListener('DOMContentLoaded', on); document.addEventListener('cart:update', on, true);
-})();
-
-/* After "Add to cart" opens the cart panel, it closes by itself 4 seconds later unless the customer touches it.
-   A panel the customer opened themselves is never auto-closed. */
-(function () {
-  var armed = false, timer;
+  var timer;
   function dlg() { return document.querySelector('#cart-drawer dialog'); }
-  function stop() { clearTimeout(timer); }
-  document.addEventListener('click', function (e) {
-    if (e.target.closest && e.target.closest('.add-to-cart-button, form[action*="/cart/add"] [type="submit"]')) { var d = dlg(); armed = !!d && !d.open; }
+  function mark() { var c = document.querySelector('cart-drawer-component'); if (c) c.setAttribute('auto-open', ''); }
+  mark(); document.addEventListener('DOMContentLoaded', mark);
+  document.addEventListener('shopify:cart:lines-update', function (e) {
+    mark();
+    var d = dlg(), auto = e.action === 'add' && d && !d.open;
+    Promise.resolve(e.promise).catch(function () {}).then(function () {
+      document.dispatchEvent(new Event('cart:update'));
+      if (!auto) return;
+      clearTimeout(timer);
+      timer = setTimeout(function () { var w = document.getElementById('cart-drawer'), d = dlg(); if (d && d.open && w && w.close) w.close(); }, 4000);
+    });
   }, true);
-  document.addEventListener('cart:update', function () {
-    if (!armed) return; armed = false; stop();
-    timer = setTimeout(function () { var w = document.getElementById('cart-drawer'), d = dlg(); if (d && d.open && w && w.close) w.close(); }, 4000);
-  });
   ['pointerdown', 'pointermove', 'keydown', 'wheel', 'touchstart'].forEach(function (t) {
-    document.addEventListener(t, function (e) { var d = dlg(); if (d && d.open && d.contains(e.target)) stop(); }, { capture: true, passive: true });
+    document.addEventListener(t, function (e) { var d = dlg(); if (d && d.open && d.contains(e.target)) clearTimeout(timer); }, { capture: true, passive: true });
   });
 })();
