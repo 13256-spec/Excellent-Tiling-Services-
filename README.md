@@ -109,6 +109,9 @@ shows as plain stacked panels; if the video cannot load it fades between the sta
   kept in the repo: `theme/assets/ets-bathroom-build2-wide.mp4` (7.8 MB) and `-tall.mp4` (4.2 MB). Files images:
   `ets-bathroom-build2-1-bare.jpg`, `ets-bathroom-build2-2-finished.jpg`. New story-section setting "The picture is dark"
   switches the words to white. About 95 Higgsfield credits were left afterwards.
+- **Same draft: builds swapped on the owner's instruction.** The home page (`templates/index.json`) now plays the charcoal build
+  (white words; captions follow that clip's order: tile -> vanity, tapware and bath -> shower screen -> mirror last), and the
+  services page plays the golden build again. The home "Bathroomware" panel uses the charcoal photo.
 
 ## Product page tidy: mosaics per sheet, "Why shop with us" removed, FAQ + warranty merged (16–17 Nov 2026, draft theme, waiting to be published)
 
