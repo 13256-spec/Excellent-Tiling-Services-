@@ -43,6 +43,9 @@ html.ets-search-open body #header-group .ets-search input { background: rgba(255
 html body main .ets-sec--white, html body main .ets-specs { background: var(--ets-bg, #f6f4ef); }
 
 /* ---------- Menu: full-screen paper sheet, big numbered serif links, one photo ---------- */
+html body .ets-drawer { z-index: 2147483647; }
+/* The sales-assistant bubble and chat button step aside while the menu is open. */
+body:has(.ets-drawer[aria-hidden="false"]) :is(#ads-agent-host, shopify-chat), body:has(.ets-drawer.is-open) :is(#ads-agent-host, shopify-chat) { display: none !important; }
 html body .ets-drawer__panel { width: 100vw; max-width: none; background: var(--ets-bg, #f6f4ef); color: #15213a; box-shadow: none; }
 html body .ets-drawer__top { padding: 16px var(--ets-gutter); border: 0; background: transparent; }
 html body .ets-drawer__body { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr); grid-template-areas: "nav photo" "foot foot" "contact contact";
@@ -56,9 +59,12 @@ html body .ets-dnav > li > details > summary::before, html body .ets-dnav > li >
   font: 600 12px/1 var(--ets-sans); letter-spacing: .12em; color: #9c7744; }
 html body .ets-dnav > li svg { margin-left: auto; align-self: center; width: 16px; height: 16px; opacity: .45; }
 html body .ets-dnav > li > details > summary:hover, html body .ets-dnav > li > a:hover { color: #9c7744; }
-html body .ets-dnav__sub { display: flex; flex-wrap: wrap; gap: 4px 22px; padding: 0 0 16px calc(22px + clamp(16px, 2vw, 28px)); background: none; border: 0; }
-html body .ets-dnav__sub a { padding: 0; font: 500 14px/1.9 var(--ets-sans); color: #3a4556; text-decoration: none; }
+html body .ets-dnav__sub { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 2px 28px; padding: 6px 0 22px calc(22px + clamp(16px, 2vw, 28px)); background: none; border: 0; }
+html body .ets-dnav__sub a, html body .ets-dnav__sub a.is-all { display: block; padding: 5px 0; border: 0; border-radius: 0; background: none; box-shadow: none; opacity: 1;
+  font: 500 15px/1.5 var(--ets-sans); letter-spacing: 0; text-transform: none; color: #3a4556; text-decoration: none; }
 html body .ets-dnav__sub a:hover { color: #15213a; text-decoration: underline; text-underline-offset: 4px; }
+html body .ets-dnav__sub a.is-all { grid-column: 1 / -1; margin-top: 10px; font-weight: 700; color: #15213a; text-decoration: underline; text-decoration-color: #9c7744; text-underline-offset: 5px; }
+html body .ets-dnav > li > details[open] > summary { color: #9c7744; }
 html body .ets-drawer__body::after { content: ""; grid-area: photo; position: sticky; top: 8px; align-self: start; height: min(68vh, 620px); border-radius: 3px;
   background: #e9e3d6 var(--ets-menu-img, none) center / cover no-repeat; }
 html body .ets-drawer__foot { grid-area: foot; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; margin: 28px 0 0; padding: 0; border: 0; background: none; }
@@ -74,6 +80,7 @@ html body .ets-drawer__contact a, html body .ets-drawer__contact .ets-small { ma
   html body .ets-drawer__body::after { display: none; }
   html body .ets-dnav > li > details > summary, html body .ets-dnav > li > a { font-size: clamp(25px, 7vw, 32px); padding: 9px 0; }
   html body .ets-drawer__contact a, html body .ets-drawer__contact .ets-small { display: block; margin: 0; }
+  html body .ets-dnav__sub { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 18px; padding-left: 34px; }
 }
 
 /* ---------- Product row ("In the range"): paper, big serif title, text tabs, bare cards ---------- */
