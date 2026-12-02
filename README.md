@@ -13,28 +13,37 @@ Third-party Section Store `ss-*` sections and the app-generated `product.store-w
 left out. Shopify is the source of truth: this repo does not deploy, so re-sync it after editing
 the theme in Shopify.
 
-## Scroll story home hero (2 Dec 2026, draft theme, waiting for the owner's review)
+## Scroll story home page (2 Dec 2026, draft theme, waiting for the owner's review)
 
 The owner asked for a "flow through" premium home page like the scroll-built bathroom sites on Instagram, made with Higgsfield
-from products the store sells. Draft theme **"ETS 2026 – Scroll story home (draft)"** (id 145834770495, a copy of the live
-"Tiles per box" theme 145381228607) has a new section `sections/ets-scroll-story.liquid`: the picture stays pinned while the
-visitor scrolls, a video plays forwards and backwards with the scroll (bare room -> tiled -> shower, vanity, mirror, toilet),
-and four captions with shop buttons change on the way. Without JavaScript, with reduced motion, or in the theme editor it
+from products the store sells; then, after a first dark-overlay version: clearer, full screen, 4K, more vibrant, the whole home
+page, ending on the shower screen. Draft theme **"ETS 2026 – Scroll story home (draft)"** (id 145834770495, a copy of the live
+"Tiles per box" theme 145381228607) has a new section `sections/ets-scroll-story.liquid`: the picture stays pinned under the
+sticky header while the visitor scrolls, and a video follows the scroll forwards and backwards. Five captions on a small frosted
+panel (no dark wash over the picture) change on the way: headline -> "Start with the tile" (Shop tiles) -> "Then the vanity
+and the tapware" (Shop vanities / Shop tapware) -> "Light it up with the mirror" (Shop mirrors) -> "Finish with the shower
+screen" (Shop shower screens / Get a renovation quote). Without JavaScript, with reduced motion, or in the theme editor it
 shows as plain stacked panels; if the video cannot load it fades between the stage images.
-- Footage (Higgsfield, about 250 of 1,210 credits): three stills from GPT Image 2.6 using the store photos of Time Stone Sand
-  tile, Chloe Twin Rail Shower, ZOE 600 LED arch mirror, PALCO wall spout & mixer and CLARK 900 oak vanity as references
-  (jobs 1f0a233b finished, fef0a73b bare, d1fe418d tiled), then two 6 s Seedance 2.5 clips between them (jobs 0f3393ed,
-  798ca1d8). Joined with ffmpeg to 12 s, 1600x900, every frame a keyframe (`-g 1`, needed for smooth scrubbing), 5.4 MB,
-  stored as theme asset `assets/ets-bathroom-build.mp4` (not in this repo). Shopify-hosted video is re-encoded and would
-  stutter, hence the theme asset. Stage images in Files: `ets-bathroom-build-1-bare.jpeg`, `-2-tiled.jpeg`, `-4-finished.jpeg`.
-- It is an illustration: the products are drawn by the image model from our photos, so the owner should check they look right.
-- Not on the real home page yet. It is on an extra template `templates/index.scroll.json` (scroll story, trust strip, product
-  tabs), so the draft's own home page is still identical to live. Preview:
-  `https://excellenttilingservices.com/?view=scroll&preview_theme_id=145834770495`.
+- Footage, all Higgsfield (about 1,000 of 1,210 credits over both versions): GPT Image 2.6 stills built from the store photos
+  of Time Stone Sand tile, Chloe Twin Rail Shower, ZOE 600 LED arch mirror, PALCO wall spout & mixer and CLARK 900 oak vanity
+  (wide: bare fef0a73b, tiled d1fe418d, finished golden 339266bb at 4K; tall 9:16: effc129a, 82b4635b, 48130dd5), then
+  Seedance 2.5 clips between them: wide in 4K (edb1e36a 6 s, 226a29df 8 s), tall in 1080p (0315702e, 2cafe5dd).
+- Joined with ffmpeg to 14 s with a keyframe every 3 frames (`-g 3 -bf 0`, needed so the video can follow the scroll):
+  `assets/ets-bathroom-build-wide.mp4` (2560x1440, 14 MB) and `assets/ets-bathroom-build-tall.mp4` (1080x1920, 7.3 MB), theme
+  assets on the draft, not in this repo. Shopify-hosted video is re-encoded and would stutter, hence theme assets. The script
+  picks the tall file when the screen is taller than wide. `assets/ets-bathroom-build.mp4` (first version) is unused.
+- Stage images in Files (fallback): `ets-bathroom-build-1-bare.jpeg`, `-2-tiled.jpeg`, `-5-finished-golden.jpeg`
+  (`-4-finished.jpeg` is the first, paler version, unused).
+- It is an illustration: the products are drawn by the image model from our photos, so the owner should check they look right
+  (the bowl basin, toilet, towel rail, plant and glass screen were not taken from a product photo).
+- Not on the real home page yet. `templates/index.scroll.json` is the whole home page with the scroll story in place of
+  `ets-hero-full` and the golden bathroom as the Renovations photo; the draft's own `index.json` is still identical to live.
+  Preview: `https://excellenttilingservices.com/?view=scroll&preview_theme_id=145834770495`.
 - Theme quirk found: at 990px and wider the theme scrolls `.page-wrapper`, not the window, so scroll listeners must use capture.
-- Checked in a headless browser at 1440 and 390 wide: no Liquid or script errors, video loads and follows the scroll, captions
-  and buttons change, phone view pans to the shower (`mobile_pan` setting). Not yet checked on a real iPhone.
-- Next, if the owner likes it: put the section first in `templates/index.json` in place of `ets-hero-full`, then publish.
+- Checked in a headless browser at 1440 and 390 wide: no Liquid or script errors, the right video loads and follows the scroll,
+  captions and buttons change, nine sections render. Not yet checked on a real iPhone. The "Shop Best Sellers" app bubble
+  (bottom left) overlaps the caption panel.
+- Next, if the owner likes it: copy `index.scroll.json` over `templates/index.json` on the draft, then publish.
 
 ## Product page tidy: mosaics per sheet, "Why shop with us" removed, FAQ + warranty merged (16–17 Nov 2026, draft theme, waiting to be published)
 
