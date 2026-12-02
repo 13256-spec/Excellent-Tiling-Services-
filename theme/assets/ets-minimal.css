@@ -303,3 +303,20 @@ html body footer .ets.ets-sec--ink .ets-ftr__base li::before { content: "|"; mar
   html body footer .ets.ets-sec--ink .ets-ftr__base li::before { content: none; }
 }
 @media (min-width: 750px) and (max-width: 1199px) { html body footer .ets.ets-sec--ink .ets-ftr__grid { grid-template-columns: repeat(4, 1fr); } html body footer .ets.ets-sec--ink .ets-ftr__brand, html body footer .ets.ets-sec--ink .ets-ftr__grid > :last-child { grid-column: auto; display: block; } }
+
+/* ---------- Search box (opens from the search icon): a glossy pill, not a flat bar (owner, 2 Dec 2026).
+   Blur cannot be used here: the box sits inside the header, which is already blurred, so it would show the page text through. ---------- */
+html.ets-search-open body #header-group .ets-search { top: calc(100% + 12px); animation: ets-search-in .26s cubic-bezier(.2, .8, .2, 1); }
+html.ets-search-open body #header-group .ets-search input[type="search"] { width: 100%; height: 56px; min-height: 56px; padding: 0 66px 0 24px; border: 0; border-radius: 999px;
+  -webkit-backdrop-filter: none; backdrop-filter: none; background: linear-gradient(180deg, #fff 0%, #fbfaf7 55%, #f1eee7 100%); color: #15213a; font: 500 16px/1 var(--ets-sans);
+  box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 rgba(21, 33, 58, .06), inset 0 0 0 1px rgba(21, 33, 58, .1), 0 22px 44px -18px rgba(21, 33, 58, .5), 0 3px 8px rgba(21, 33, 58, .08); }
+html.ets-search-open body #header-group .ets-search input[type="search"]::placeholder { color: #7a7873; }
+html.ets-search-open body #header-group .ets-search input[type="search"]:focus { outline: none;
+  box-shadow: inset 0 1px 0 #fff, inset 0 0 0 1px rgba(156, 119, 68, .7), 0 0 0 4px rgba(156, 119, 68, .18), 0 22px 44px -18px rgba(21, 33, 58, .5), 0 3px 8px rgba(21, 33, 58, .08); }
+html.ets-search-open body #header-group .ets-search button[type="submit"] { position: absolute; top: 6px; right: 6px; display: grid; place-items: center; width: 44px; height: 44px; min-height: 0; padding: 0;
+  border: 0; border-radius: 50%; color: #fff; background: linear-gradient(180deg, #34456b 0%, #15213a 60%, #0f1830 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), inset 0 0 0 1px rgba(255, 255, 255, .08), 0 6px 14px -6px rgba(21, 33, 58, .7); transition: transform .12s ease-out; }
+html.ets-search-open body #header-group .ets-search button[type="submit"]:active { transform: scale(.94); }
+html.ets-search-open body #header-group .ets-search button[type="submit"] svg { width: 19px; height: 19px; }
+@keyframes ets-search-in { from { opacity: 0; transform: translateX(-50%) translateY(-8px) scale(.98); } to { opacity: 1; transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { html.ets-search-open body #header-group .ets-search { animation: none; } }

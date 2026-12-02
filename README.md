@@ -162,6 +162,10 @@ shows as plain stacked panels; if the video cannot load it fades between the sta
   tops. `ets-product-tabs.liquid` tabs have a new "Hand-picked products" list (shown instead of the collection's first
   products; empty = old behaviour). `templates/index.json` now lists 7 or 8 per tab, one from each range. No collection or
   sort order was changed in Shopify, so the collection pages themselves still open in their old order.
+- **On that draft: glossy search box (owner: "un glossified low ugly").** The box that opens from the search icon was a flat
+  44px bar and, on pages with the solid header, page text showed through it (blur does not work inside the already-blurred
+  header). Now a 56px solid pill with a highlight, soft shadow, brass focus ring, glossy dark search button and a short
+  drop-in motion; CSS at the end of `ets-minimal.css`.
 - **On that draft: fewer trade prompts (owner: "too many apply for trade buttons, keep only in menu").** `ets-minimal.css` hides
   the top-bar "Trade account" link, the product page "Builder or tradie? Apply" note, the navy trade band (cart and classic
   home) and the footer column trade links, each only where the block links to the trade application page. The Menu still has
