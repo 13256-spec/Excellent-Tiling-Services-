@@ -251,8 +251,9 @@ html body footer .ets.ets-sec--ink .ets-ftr__cta .ets-btn { min-height: 34px; pa
 html body footer .ets.ets-sec--ink .ets-ftr__cta .ets-btn, html body footer .ets.ets-sec--ink .ets-ftr__cta .ets-btn * { color: #15213a !important; }
 html body footer .ets.ets-sec--ink .ets-ftr__cta .ets-btn:hover { background: rgba(21, 33, 58, .12); }
 html body footer .ets.ets-sec--ink .ets-ftr__grid { gap: 14px 32px; padding-block: 10px 16px; border: 0; }
-html body footer .ets.ets-sec--ink .ets-ftr__brand .ets-logo { display: none; }
-html body footer .ets.ets-sec--ink .ets-ftr__brand::before { content: "Contact"; display: block; margin: 0 0 6px; font: 700 11.5px/1 var(--ets-sans); letter-spacing: .14em; text-transform: uppercase; color: #15213a; }
+html body footer .ets.ets-sec--ink .ets-ftr__brand .ets-logo { margin: 0 0 8px; }   /* owner: keep our logo */
+html body footer .ets.ets-sec--ink .ets-ftr__brand .ets-logo img { width: 30px; height: auto; }
+html body footer .ets.ets-sec--ink .ets-ftr__brand .ets-logo__text strong { font-size: 14px; }
 html body footer .ets.ets-sec--ink .ets-ftr__contact { gap: 0; margin: 0; }
 html body footer .ets.ets-sec--ink .ets-ftr__contact strong { font-size: 13.5px; font-weight: 600; }
 html body footer .ets.ets-sec--ink .ets-ftr__social { margin-top: 6px; gap: 4px; }
