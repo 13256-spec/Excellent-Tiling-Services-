@@ -59,7 +59,7 @@ html body footer .ets.ets-sec--ink .ets-ftr__cta .ets-eyebrow, html body footer 
 html body footer .ets.ets-sec--ink .ets-ftr__cta .ets-h2 { margin: 0; max-width: 14ch; font: 400 clamp(40px, 6vw, 92px)/.98 var(--ets-serif); letter-spacing: -.02em; }
 html body footer .ets.ets-sec--ink .ets-ftr__cta .ets-h2 em { font-style: italic; color: #9c7744; }
 html body footer .ets.ets-sec--ink .ets-ftr__cta .ets-btn { min-height: 52px; padding: 0 28px; border-radius: 999px; background: #15213a; color: #fff; box-shadow: none; font: 700 15px/1 var(--ets-sans); }
-html body footer .ets.ets-sec--ink .ets-ftr__cta .ets-btn * { color: #fff; }
+html body footer .ets.ets-sec--ink .ets-ftr__cta .ets-btn, html body footer .ets.ets-sec--ink .ets-ftr__cta .ets-btn * { color: #fff !important; }   /* the theme's light button sets ink text with a variable */
 html body footer .ets.ets-sec--ink .ets-ftr__cta .ets-btn:hover { background: #9c7744; }
 html body footer .ets.ets-sec--ink .ets-ftr__news { align-items: center; padding-block: 22px; border: 0; border-block: 1px solid rgba(21, 33, 58, .14); background: none; }
 html body footer .ets.ets-sec--ink .ets-ftr__news-title { margin: 0; font: 400 clamp(20px, 2vw, 26px)/1.2 var(--ets-serif); }
@@ -67,7 +67,7 @@ html body footer .ets.ets-sec--ink .ets-ftr__news-title em { font-style: italic;
 html body footer .ets.ets-sec--ink .ets-ftr__news > div > p { display: none; }
 html body footer .ets.ets-sec--ink .ets-news input[type="email"] { background: transparent; border: 1px solid rgba(21, 33, 58, .3); color: #15213a; box-shadow: none; }
 html body footer .ets.ets-sec--ink .ets-news input[type="email"]::placeholder { color: #6a6862; }
-html body footer .ets.ets-sec--ink .ets-news button, html body footer .ets.ets-sec--ink .ets-news button * { background: #15213a; color: #fff; }
+html body footer .ets.ets-sec--ink .ets-news button, html body footer .ets.ets-sec--ink .ets-news button * { background: #15213a; color: #fff !important; }
 html body footer .ets.ets-sec--ink .ets-news :is(p, small) { color: #6a6862; }
 html body footer .ets.ets-sec--ink .ets-ftr__grid { padding-block: clamp(36px, 5vw, 64px); border: 0; }
 html body footer .ets.ets-sec--ink .ets-ftr__brand > p { display: none; }
