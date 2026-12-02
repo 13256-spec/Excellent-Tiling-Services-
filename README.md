@@ -76,10 +76,20 @@ shows as plain stacked panels; if the video cannot load it fades between the sta
   live theme "Tiles per box" 145381228607 is unpublished and is the way back). Live therefore has the slim header, new menu,
   paper footer and glass buttons on every page, but its home page is still the old layout, because the scroll story was only on
   `index.scroll.json` (`/?view=scroll`).
-- **Draft waiting to be published: "ETS 2026 – New home page (draft)" (id 145836736575)**, a copy of the live theme with
-  `templates/index.json` = the scroll story layout (old home kept as `templates/index.classic.json`, reachable at
-  `/?view=classic`). Preview: `https://excellenttilingservices.com/?preview_theme_id=145836736575`. To go live: Shopify admin ->
-  Online Store -> Themes -> "ETS 2026 – New home page (draft)" -> Publish.
+- **"ETS 2026 – New home page" (id 145836736575) was published by the owner later on 2 Dec 2026 and is the LIVE theme**: the
+  scroll story is the real home page (`templates/index.json`; the old home is `templates/index.classic.json`, `/?view=classic`).
+  Previous live themes, both unpublished: "Scroll story home" 145834770495 and "Tiles per box" 145381228607 (the look before
+  any of this).
+- **Draft waiting to be published: "ETS 2026 – Services page (draft)" (id 145836933183)**, a copy of the live theme with
+  `/pages/tiling-services` rebuilt in the same style: a full-screen golden bathroom panel with the page headline and one button;
+  "What we do" as four numbered rows with hairlines instead of boxed cards (CSS only, `ets-services` markup unchanged); "From
+  first call to handover" as a pinned scroll story that plays the bathroom build video through the four steps; supply + install
+  split with the golden photo; trust strip; FAQ. The navy "Planning a renovation?" band is removed because the footer asks the
+  same thing. Also in this draft: on navy bands the main button is light glass (on live its text is dark on dark, e.g. the
+  `ets-cta` band on other pages), story headlines use ink italics instead of brass, and the story section prints an `h1` only
+  when it is the first section on the page. Preview:
+  `https://excellenttilingservices.com/pages/tiling-services?preview_theme_id=145836933183`. To go live: Online Store ->
+  Themes -> "ETS 2026 – Services page (draft)" -> Publish.
 
 ## Product page tidy: mosaics per sheet, "Why shop with us" removed, FAQ + warranty merged (16–17 Nov 2026, draft theme, waiting to be published)
 

@@ -138,7 +138,8 @@
           "settings": {
             "image": "shopify://shop_images/ets-bathroom-build-1-bare.jpg",
             "heading": "Free measure & quote.",
-            "text": "We visit, measure up, talk through options and send a clear written quote, free."
+            "text": "We visit, measure up, talk through options and send a clear written quote, free.",
+            "btn_1_label": ""
           }
         },
         "s3": {
@@ -146,7 +147,8 @@
           "settings": {
             "image": "shopify://shop_images/ets-bathroom-build-2-tiled.jpg",
             "heading": "Choose your products.",
-            "text": "Visit the Maddington showroom by appointment to pick tiles, vanity and tapware."
+            "text": "Visit the Maddington showroom by appointment to pick tiles, vanity and tapware.",
+            "btn_1_label": ""
           }
         },
         "s4": {
