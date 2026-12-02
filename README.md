@@ -137,6 +137,8 @@ shows as plain stacked panels; if the video cannot load it fades between the sta
   item was added but no panel opened. `ets-minimal.js` now marks the cart panel to open on every add, and `ets-minimal.css`
   shrinks the Christmas closure note inside the panel to its one headline so the total and Check out show without scrolling
   (full wording stays on the product page and top bar). Checked at phone and 1440 widths.
+  Owner then asked for "auto hide": the panel opened by an add closes by itself after 4 seconds unless the customer
+  touches or points at it; a panel the customer opened from the bag icon stays open.
 - **On that draft: fewer trade prompts (owner: "too many apply for trade buttons, keep only in menu").** `ets-minimal.css` hides
   the top-bar "Trade account" link, the product page "Builder or tradie? Apply" note, the navy trade band (cart and classic
   home) and the footer column trade links, each only where the block links to the trade application page. The Menu still has

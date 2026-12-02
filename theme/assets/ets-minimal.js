@@ -22,3 +22,21 @@
   function on() { var c = document.querySelector('cart-drawer-component'); if (c) c.setAttribute('auto-open', ''); }
   on(); document.addEventListener('DOMContentLoaded', on); document.addEventListener('cart:update', on, true);
 })();
+
+/* After "Add to cart" opens the cart panel, it closes by itself 4 seconds later unless the customer touches it.
+   A panel the customer opened themselves is never auto-closed. */
+(function () {
+  var armed = false, timer;
+  function dlg() { return document.querySelector('#cart-drawer dialog'); }
+  function stop() { clearTimeout(timer); }
+  document.addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('.add-to-cart-button, form[action*="/cart/add"] [type="submit"]')) { var d = dlg(); armed = !!d && !d.open; }
+  }, true);
+  document.addEventListener('cart:update', function () {
+    if (!armed) return; armed = false; stop();
+    timer = setTimeout(function () { var w = document.getElementById('cart-drawer'), d = dlg(); if (d && d.open && w && w.close) w.close(); }, 4000);
+  });
+  ['pointerdown', 'pointermove', 'keydown', 'focusin', 'wheel', 'touchstart'].forEach(function (t) {
+    document.addEventListener(t, function (e) { var d = dlg(); if (d && d.open && d.contains(e.target)) stop(); }, { capture: true, passive: true });
+  });
+})();
