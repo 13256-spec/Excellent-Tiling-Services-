@@ -1,0 +1,175 @@
+{%- comment -%}
+  Scroll story hero: the picture stays pinned while the visitor scrolls, and moves through the stages
+  (one block each: image, heading, text, buttons). If a video is chosen, scrolling plays the video
+  forwards and backwards instead of fading between the stage images (made for a "room being built" clip).
+  Without JavaScript, or when the visitor prefers reduced motion, the stages show as plain stacked panels.
+{%- endcomment -%}
+{%- liquid
+  assign stages = section.blocks.size
+  assign first = section.blocks.first
+-%}
+{%- if first.settings.image != blank -%}
+  <link rel="preload" as="image" fetchpriority="high"
+    href="{{ first.settings.image | image_url: width: 1100 }}"
+    imagesrcset="{{ first.settings.image | image_url: width: 750 }} 750w, {{ first.settings.image | image_url: width: 1100 }} 1100w, {{ first.settings.image | image_url: width: 1500 }} 1500w, {{ first.settings.image | image_url: width: 1920 }} 1920w, {{ first.settings.image | image_url: width: 2400 }} 2400w"
+    imagesizes="100vw">
+{%- endif -%}
+<section class="ets ets-ss" data-ets-ss style="--ss-n: {{ stages }}; --ss-len: {{ section.settings.length }};" aria-label="{{ section.settings.label | escape }}">
+  <div class="ets-ss__pin">
+    {%- if section.settings.video != blank -%}
+      <div class="ets-ss__video" aria-hidden="true">
+        {{ section.settings.video | video_tag: muted: true, playsinline: true, preload: 'auto', controls: false, poster: nil, image_size: '1920x' }}
+      </div>
+    {%- endif -%}
+    {%- for block in section.blocks -%}
+      <div class="ets-ss__stage{% if forloop.first %} is-on{% endif %}" data-stage {{ block.shopify_attributes }}>
+        <div class="ets-ss__img">
+          {%- if block.settings.image != blank -%}
+            {%- if forloop.first -%}
+              {{ block.settings.image | image_url: width: 2400 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '750, 1100, 1500, 1920, 2400', sizes: '100vw', alt: block.settings.image.alt | default: block.settings.pictured }}
+            {%- else -%}
+              {{ block.settings.image | image_url: width: 2400 | image_tag: loading: 'lazy', widths: '750, 1100, 1500, 1920, 2400', sizes: '100vw', alt: block.settings.image.alt | default: block.settings.pictured }}
+            {%- endif -%}
+          {%- else -%}
+            {{ 'lifestyle-1' | placeholder_svg_tag }}
+          {%- endif -%}
+        </div>
+        <div class="ets-ss__shade" aria-hidden="true"></div>
+        <div class="ets-wrap ets-ss__copy">
+          {%- if forloop.first -%}
+            <h1 class="ets-ss__title">{{ block.settings.heading }}</h1>
+          {%- else -%}
+            <h2 class="ets-ss__title">{{ block.settings.heading }}</h2>
+          {%- endif -%}
+          {%- if block.settings.text != blank -%}<p class="ets-ss__text">{{ block.settings.text | escape }}</p>{%- endif -%}
+          <div class="ets-ss__btns">
+            {%- if block.settings.btn_1_label != blank -%}
+              <a class="ets-ss__btn ets-ss__btn--solid" href="{{ block.settings.btn_1_link | default: routes.all_products_collection_url }}">{{ block.settings.btn_1_label | escape }}</a>
+            {%- endif -%}
+            {%- if block.settings.btn_2_label != blank -%}
+              <a class="ets-ss__btn ets-ss__btn--line" href="{{ block.settings.btn_2_link | default: routes.all_products_collection_url }}">{{ block.settings.btn_2_label | escape }}</a>
+            {%- endif -%}
+          </div>
+          {%- if block.settings.pictured != blank -%}<p class="ets-ss__pictured">Pictured: {{ block.settings.pictured | escape }}</p>{%- endif -%}
+        </div>
+      </div>
+    {%- endfor -%}
+    <div class="ets-ss__rail" aria-hidden="true"><i data-rail></i></div>
+  </div>
+</section>
+
+<style>
+  .ets-ss { position: relative; background: #0f1a2c; color: #fff; }
+  /* Plain layout (no JS / reduced motion): one panel per stage, stacked. */
+  .ets-ss__stage { position: relative; display: flex; align-items: flex-end; min-height: min(78vh, 760px); overflow: hidden; isolation: isolate; }
+  .ets-ss__img, .ets-ss__shade, .ets-ss__video { position: absolute; inset: 0; z-index: -1; }
+  .ets-ss__img img, .ets-ss__img svg, .ets-ss__video video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ets-ss__video { display: none; }
+  .ets-ss__shade { background: linear-gradient(180deg, rgba(15, 26, 44, .30) 0%, rgba(15, 26, 44, 0) 30%, rgba(15, 26, 44, .30) 55%, rgba(15, 26, 44, .82) 100%); }
+  .ets-ss__copy { position: relative; width: 100%; padding-block: clamp(120px, 20vh, 220px) clamp(40px, 7vh, 84px); }
+  .ets-ss__title { margin: 0; max-width: 16ch; font: 800 clamp(34px, 4.8vw, 66px)/1.03 var(--ets-sans); letter-spacing: -.035em; color: #fff; text-wrap: balance; }
+  .ets-ss__title em { font-style: normal; color: #e2cfa9; }
+  .ets-ss__text { margin: 18px 0 0; max-width: 46ch; font-size: clamp(16px, 1.3vw, 19px); line-height: 1.55; color: rgba(255, 255, 255, .88); }
+  .ets-ss__btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .ets-ss__btn { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 0 28px; border-radius: 999px;
+    font: 700 16px/1 var(--ets-sans); text-decoration: none; transition: background-color .2s var(--ets-ease-out), color .2s var(--ets-ease-out), transform .12s var(--ets-ease-out); }
+  .ets-ss__btn:active { transform: scale(.97); }
+  .ets-ss a.ets-ss__btn--solid { background: #fff; color: #15213a; }
+  .ets-ss a.ets-ss__btn--solid:hover { background: #e2cfa9; color: #15213a; }
+  .ets-ss a.ets-ss__btn--line { color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .7); }
+  .ets-ss a.ets-ss__btn--line:hover { background: rgba(255, 255, 255, .12); }
+  .ets-ss__btn:focus-visible { outline: 2px solid #e2cfa9; outline-offset: 3px; }
+  .ets-ss__pictured { margin: 22px 0 0; font-size: 13px; color: rgba(255, 255, 255, .7); }
+  .ets-ss__rail { display: none; }
+
+  /* Pinned layout: switched on by the script below. */
+  .ets-ss.is-live { height: calc(100vh + var(--ss-n) * var(--ss-len) * 1vh); }
+  .ets-ss.is-live .ets-ss__pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+  .ets-ss.is-live .ets-ss__stage { position: absolute; inset: 0; min-height: 0; isolation: auto; overflow: visible; pointer-events: none; }
+  .ets-ss.is-live .ets-ss__img { z-index: 0; opacity: var(--o, 0); transform: scale(calc(1.08 - var(--o, 0) * .08)); will-change: opacity, transform; }
+  .ets-ss.is-live .ets-ss__stage:first-child .ets-ss__img { opacity: 1; }
+  .ets-ss.is-live .ets-ss__shade { z-index: 1; opacity: 0; }
+  .ets-ss.is-live .ets-ss__stage:first-child .ets-ss__shade { opacity: 1; }
+  .ets-ss.is-live .ets-ss__copy { z-index: 2; opacity: 0; transform: translateY(18px); visibility: hidden;
+    transition: opacity .18s var(--ets-ease-out), transform .18s var(--ets-ease-out), visibility 0s .18s; }
+  .ets-ss.is-live .ets-ss__stage.is-on { pointer-events: auto; }
+  .ets-ss.is-live .ets-ss__stage.is-on .ets-ss__copy { opacity: 1; transform: none; visibility: visible;
+    transition: opacity .45s var(--ets-ease-out) .08s, transform .45s var(--ets-ease-out) .08s, visibility 0s; }
+  .ets-ss.is-live.has-video .ets-ss__video { display: block; z-index: 0; }
+  .ets-ss.is-live.has-video .ets-ss__img { display: none; }
+  .ets-ss.is-live .ets-ss__rail { display: block; position: absolute; z-index: 3; left: var(--ets-gutter); right: var(--ets-gutter); bottom: 22px; height: 2px; background: rgba(255, 255, 255, .22); }
+  .ets-ss.is-live .ets-ss__rail i { display: block; height: 100%; background: #e2cfa9; transform-origin: 0 50%; transform: scaleX(var(--p, 0)); }
+  @media (max-width: 749px) {
+    .ets-ss__btn { min-height: 50px; padding: 0 22px; font-size: 15px; }
+    .ets-ss__copy { padding-bottom: 56px; }
+  }
+</style>
+
+<script>
+  (function () {
+    var root = document.currentScript.parentElement.querySelector('[data-ets-ss]');
+    if (!root || matchMedia('(prefers-reduced-motion: reduce)').matches || (window.Shopify && Shopify.designMode)) return;
+    var stages = [].slice.call(root.querySelectorAll('[data-stage]')), n = stages.length;
+    if (n < 2) return;
+    var imgs = stages.map(function (s) { return s.querySelector('.ets-ss__img'); });
+    var video = root.querySelector('.ets-ss__video video'), on = 0, ticking = false;
+    root.classList.add('is-live');
+    if (video) {
+      // ponytail: scrubbing currentTime needs a clip encoded with every frame a keyframe; switch to a canvas frame sequence if it stutters on phones
+      video.pause();
+      video.addEventListener('loadeddata', function () { root.classList.add('has-video'); draw(); }, { once: true });
+      video.load();
+    }
+    function clamp(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+    function draw() {
+      ticking = false;
+      var r = root.getBoundingClientRect(), span = r.height - innerHeight;
+      var p = span > 0 ? clamp(-r.top / span) : 0, t = p * (n - 1);
+      root.style.setProperty('--p', p.toFixed(4));
+      for (var i = 1; i < n; i++) {                       // stage i fades in over the second half of the step before it
+        var o = clamp((t - (i - 1) - .35) / .5);
+        imgs[i].style.setProperty('--o', (o * o * (3 - 2 * o)).toFixed(3));
+      }
+      var now = Math.min(n - 1, Math.round(t + .05));
+      if (now !== on) { stages[on].classList.remove('is-on'); stages[now].classList.add('is-on'); on = now; }
+      if (video && video.duration) { try { video.currentTime = p * (video.duration - .05); } catch (e) {} }
+    }
+    function req() { if (!ticking) { ticking = true; requestAnimationFrame(draw); } }
+    document.addEventListener('scroll', req, { passive: true, capture: true });   // capture: on desktop the theme scrolls .page-wrapper, not the window
+    addEventListener('resize', req);
+    draw();
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "ETS scroll story",
+  "tag": "div",
+  "class": "ets-ss-section",
+  "settings": [
+    { "type": "text", "id": "label", "label": "Name read out by screen readers", "default": "How a bathroom comes together" },
+    { "type": "video", "id": "video", "label": "Scroll video (optional)", "info": "A short clip, 6 to 10 seconds, landscape. Scrolling plays it forwards and backwards. Leave empty to fade between the stage images." },
+    { "type": "range", "id": "length", "label": "Scroll distance per stage", "min": 50, "max": 150, "step": 10, "unit": "%", "default": 90, "info": "Percent of the screen height. Shorter gets visitors to the products sooner." }
+  ],
+  "blocks": [
+    {
+      "type": "stage",
+      "name": "Stage",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image (landscape works best)" },
+        { "type": "text", "id": "pictured", "label": "Pictured product" },
+        { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Start with the tile." },
+        { "type": "textarea", "id": "text", "label": "Text" },
+        { "type": "text", "id": "btn_1_label", "label": "Button 1 label", "default": "Shop tiles" },
+        { "type": "url", "id": "btn_1_link", "label": "Button 1 link" },
+        { "type": "text", "id": "btn_2_label", "label": "Button 2 label" },
+        { "type": "url", "id": "btn_2_link", "label": "Button 2 link" }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    { "name": "ETS scroll story", "blocks": [ { "type": "stage" }, { "type": "stage" }, { "type": "stage" } ] }
+  ]
+}
+{% endschema %}
