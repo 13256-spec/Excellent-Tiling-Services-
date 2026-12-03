@@ -135,7 +135,7 @@ shows as plain stacked panels; if the video cannot load it fades between the sta
 - **The owner published "Logo spacing (draft)" (145839587391) on 2 Dec 2026**; it is the live theme.
 - **The owner published "Phone logo spacing (draft)" (145839783999) on 2 Dec 2026**; it is the live theme.
 - **The owner published "Quiet landing (draft)" (145839980607)**; it is the live theme (seen 3 Dec 2026).
-- **Draft waiting to be published: "ETS 2026 – No trade pill (draft)" (id in the line below)**, a copy of the live theme with
+- **Draft waiting to be published: "ETS 2026 – No trade pill (draft)" (id 145854464063)**, a copy of the live theme with
   the floating "Trade account · company · trade prices shown" pill hidden for logged-in trade customers (owner, 3 Dec:
   "kinda nicer without it"). One CSS line at the end of `ets-minimal.css`; the markup in `ets-header.liquid` is untouched.
   Not checked while logged in as a trade customer (no trade login in the session).
