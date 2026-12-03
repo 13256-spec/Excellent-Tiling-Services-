@@ -347,3 +347,6 @@ html body #header-group .ets-hdr__brand { padding-right: 24px !important; }
   html body #header-group .ets-tools { flex: 0 1 auto; gap: 0; padding: 6px !important; }
   html body #header-group .ets-tools .ets-tool, html body #header-group .ets-search-toggle { width: 38px; min-width: 0; height: 38px; padding: 0; }
 }
+/* The floating "Trade account · company · trade prices shown" pill is off (owner, 3 Dec 2026): the shopping pages already
+   show trade prices with retail crossed out and a Trade chip. */
+html body .ets-trade-pill { display: none !important; }

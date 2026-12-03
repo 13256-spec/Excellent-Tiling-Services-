@@ -134,7 +134,12 @@ shows as plain stacked panels; if the video cannot load it fades between the sta
   the "On that draft" entries below.
 - **The owner published "Logo spacing (draft)" (145839587391) on 2 Dec 2026**; it is the live theme.
 - **The owner published "Phone logo spacing (draft)" (145839783999) on 2 Dec 2026**; it is the live theme.
-- **Draft waiting to be published: "ETS 2026 – Quiet landing (draft)" (id 145839980607)**, a copy of the live theme plus
+- **The owner published "Quiet landing (draft)" (145839980607)**; it is the live theme (seen 3 Dec 2026).
+- **Draft waiting to be published: "ETS 2026 – No trade pill (draft)" (id in the line below)**, a copy of the live theme with
+  the floating "Trade account · company · trade prices shown" pill hidden for logged-in trade customers (owner, 3 Dec:
+  "kinda nicer without it"). One CSS line at the end of `ets-minimal.css`; the markup in `ets-header.liquid` is untouched.
+  Not checked while logged in as a trade customer (no trade login in the session).
+- **Earlier draft, now live: "ETS 2026 – Quiet landing (draft)" (id 145839980607)**, a copy of the live theme plus
   a home page that opens on the picture alone (owner: "no text, just minimal, as they scroll it shows"). New story-section
   setting "Start with no words": the first headline, button and haze stay hidden until the visitor scrolls 8px, then rise
   in; a thin moving line at the bottom hints at scrolling. Without JavaScript or with reduced motion the words show as before.
