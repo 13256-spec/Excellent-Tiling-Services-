@@ -13,6 +13,190 @@ Third-party Section Store `ss-*` sections and the app-generated `product.store-w
 left out. Shopify is the source of truth: this repo does not deploy, so re-sync it after editing
 the theme in Shopify.
 
+## Scroll story home page (2 Dec 2026, draft theme, waiting for the owner's review)
+
+The owner asked for a "flow through" premium home page like the scroll-built bathroom sites on Instagram, made with Higgsfield
+from products the store sells; then, after a first dark-overlay version: clearer, full screen, 4K, more vibrant, the whole home
+page, ending on the shower screen. Draft theme **"ETS 2026 – Scroll story home (draft)"** (id 145834770495, a copy of the live
+"Tiles per box" theme 145381228607) has a new section `sections/ets-scroll-story.liquid`: the picture stays pinned under the
+sticky header while the visitor scrolls, and a video follows the scroll forwards and backwards. Five captions on a small frosted
+panel (no dark wash over the picture) change on the way: headline -> "Start with the tile" (Shop tiles) -> "Then the vanity
+and the tapware" (Shop vanities / Shop tapware) -> "Light it up with the mirror" (Shop mirrors) -> "Finish with the shower
+screen" (Shop shower screens / Get a renovation quote). Without JavaScript, with reduced motion, or in the theme editor it
+shows as plain stacked panels; if the video cannot load it fades between the stage images.
+- Footage, all Higgsfield (about 1,000 of 1,210 credits over both versions): GPT Image 2.6 stills built from the store photos
+  of Time Stone Sand tile, Chloe Twin Rail Shower, ZOE 600 LED arch mirror, PALCO wall spout & mixer and CLARK 900 oak vanity
+  (wide: bare fef0a73b, tiled d1fe418d, finished golden 339266bb at 4K; tall 9:16: effc129a, 82b4635b, 48130dd5), then
+  Seedance 2.5 clips between them: wide in 4K (edb1e36a 6 s, 226a29df 8 s), tall in 1080p (0315702e, 2cafe5dd).
+- Joined with ffmpeg to 14 s with a keyframe every 3 frames (`-g 3 -bf 0`, needed so the video can follow the scroll):
+  `assets/ets-bathroom-build-wide.mp4` (2560x1440, 14 MB) and `assets/ets-bathroom-build-tall.mp4` (1080x1920, 7.3 MB), theme
+  assets on the draft, not in this repo. Shopify-hosted video is re-encoded and would stutter, hence theme assets. The script
+  picks the tall file when the screen is taller than wide. `assets/ets-bathroom-build.mp4` (first version) is unused.
+- Stage images in Files (fallback): `ets-bathroom-build-1-bare.jpeg`, `-2-tiled.jpeg`, `-5-finished-golden.jpeg`
+  (`-4-finished.jpeg` is the first, paler version, unused).
+- It is an illustration: the products are drawn by the image model from our photos, so the owner should check they look right
+  (the bowl basin, toilet, towel rail, plant and glass screen were not taken from a product photo).
+- Not on the real home page yet. `templates/index.scroll.json` is the whole home page with the scroll story in place of
+  `ets-hero-full` and the golden bathroom as the Renovations photo; the draft's own `index.json` is still identical to live.
+  Preview: `https://excellenttilingservices.com/?view=scroll&preview_theme_id=145834770495`.
+- Theme quirk found: at 990px and wider the theme scrolls `.page-wrapper`, not the window, so scroll listeners must use capture.
+- Checked in a headless browser at 1440 and 390 wide: no Liquid or script errors, the right video loads and follows the scroll,
+  captions and buttons change, nine sections render. Not yet checked on a real iPhone. The "Shop Best Sellers" app bubble
+  (bottom left) overlaps the caption panel.
+- **Third pass, same day (owner: "full screen, minimalistic, redone completely"; he chose: hide the big menu, headline + one
+  button, a few big panels, home page first).** The section is now "ETS story panels": captions are a counter, a large serif
+  headline and one button straight on the picture (soft light haze, no panel; on phones the words sit at the top, clear of the
+  chat buttons). New setting "Hide the big menu on this page": the header floats as logo + Menu + cart pills, search and the
+  menu row stay in the drawer, and the notice bar tucks away once scrolling starts (the theme parks `#header-group` at -38px,
+  so the section sets `top: 0 !important`). New setting "Pin and play on scroll": off gives plain full-screen panels.
+  `index.scroll.json` is now: scroll story (5 stages) -> four full-screen panels (Tiles, Bathroomware, Tools and adhesives,
+  Or let us build it) -> product tabs "In the range" -> footer. Trust strip, departments grid, tile ranges, trade band,
+  delivery cards and FAQ are off this home layout (their own pages remain). Tools panel photo is a Higgsfield illustration
+  (job f5441260, `ets-home-tools-golden.jpg`). Files saved by `fileCreate` end in `.jpg` even when asked for `.jpeg`.
+  Draft files are pushed with `themeFilesUpsert` body type URL pointing at this public repo's raw file at a commit.
+- **Fourth pass (owner: "rebuild the menu, the footer and In the range, minimalistic; use Higgsfield for ideas").** Four Higgsfield
+  concept mockups (jobs 8bff0c7c, a9507cea, 7f48c364, ae677ef9) set the direction. New `assets/ets-minimal.css`, loaded by the
+  story section when "Hide the big menu" is on (so home page only for now), restyles the existing markup, nothing rewritten:
+  the Menu drawer becomes a full-screen paper sheet with numbered large serif links, sub-links in a row and one photo (new
+  section setting "Photo shown inside the menu"); the product tabs get a large serif title, text tabs with a brass underline and
+  bare cards; the footer goes from navy to paper with one large line, one button, a one-line newsletter and slim columns
+  (trade button, eyebrow and brand paragraph hidden). On the owner's instruction the line "Pictured: an illustration using
+  products from our range" was removed from the last stage. Other pages still show the old menu and footer until the stylesheet
+  is loaded from `layout/theme.liquid`.
+- **Fifth pass (owner: add the search, switch it on everywhere, "glassy buttons and all").** `layout/theme.liquid` on the draft
+  now loads `assets/ets-minimal.css` and `assets/ets-minimal.js` on every page (two lines after `ets-premium.css`; remove them to
+  go back). Every page gets: the slim glass header (logo, Menu, search, phone, login, cart; the menu row is hidden and the
+  search box opens from a new search button added by the script, closes on Escape or a click outside), the full-screen menu,
+  the paper footer, paper instead of white blocks, and two glass button finishes (dark glass for the main action such as Add
+  to cart, Continue shopping, Get a free quote, Subscribe; light glass for second actions, arrows and buttons on photos). On
+  the home preview the header floats as two glass pills. Checked at 1440 and 390 wide on home, /collections/tiles, a product,
+  cart, FAQs and the quote page: no Liquid or script errors. Collection chips, filters, product gallery and forms keep their
+  existing layout; the navy trade band is unchanged.
+- **Published by the owner, 2 Dec 2026 about 13:58 UTC:** theme 145834770495 "Scroll story home" is now the LIVE theme (the old
+  live theme "Tiles per box" 145381228607 is unpublished and is the way back). Live therefore has the slim header, new menu,
+  paper footer and glass buttons on every page, but its home page is still the old layout, because the scroll story was only on
+  `index.scroll.json` (`/?view=scroll`).
+- **"ETS 2026 – New home page" (id 145836736575) was published by the owner later on 2 Dec 2026 and is the LIVE theme**: the
+  scroll story is the real home page (`templates/index.json`; the old home is `templates/index.classic.json`, `/?view=classic`).
+  Previous live themes, both unpublished: "Scroll story home" 145834770495 and "Tiles per box" 145381228607 (the look before
+  any of this).
+- **Draft waiting to be published: "ETS 2026 – Services page (draft)" (id 145836933183)**, a copy of the live theme with
+  `/pages/tiling-services` rebuilt in the same style: a full-screen golden bathroom panel with the page headline and one button;
+  "What we do" as four numbered rows with hairlines instead of boxed cards (CSS only, `ets-services` markup unchanged); "From
+  first call to handover" as a pinned scroll story that plays the bathroom build video through the four steps; supply + install
+  split with the golden photo; trust strip; FAQ. The navy "Planning a renovation?" band is removed because the footer asks the
+  same thing. Also in this draft: on navy bands the main button is light glass (on live its text is dark on dark, e.g. the
+  `ets-cta` band on other pages), story headlines use ink italics instead of brass, and the story section prints an `h1` only
+  when it is the first section on the page. Preview:
+  `https://excellenttilingservices.com/pages/tiling-services?preview_theme_id=145836933183`. To go live: Online Store ->
+  Themes -> "ETS 2026 – Services page (draft)" -> Publish.
+- **Same draft (145836933183), later on 2 Dec: `/collections` rebuilt and the services page trimmed.**
+  `/collections` was broken on desktop (one narrow column of cards about 25 screens long, with empty "On sale" boxes). New
+  section `sections/ets-departments.liquid` replaces `ets-page-hero` + `ets-directory` in `templates/list-collections.json`: a
+  very large "All departments" headline, then one numbered row per menu group of `main-menu-2026-v3` (large serif name linking
+  to the department, sub-links as plain text with product counts, empty collections skipped). On wide screens a tall photo is
+  pinned on the right and crossfades to the department crossing the middle of the screen (IntersectionObserver; hover and
+  focus also switch it); on phones each department shows its photo as a banner. Photos are one "Department photo" block per
+  department in menu order: six new Higgsfield stills (`ets-dept-tiles|vanities|tapware|baths|mirrors|adhesives.jpg`, jobs
+  cc0498ba, 1abbd67a, 166b405e, 7c93c142, 00fedbcf, 301e5ce4) plus the tools and golden bathroom stills. They are illustrations.
+  On the owner's instruction `/pages/tiling-services` now ends after the steps: the supply + install split, trust strip and FAQ
+  were removed from the template, and a new story-section setting "Quiet footer on this page" hides the footer's quote line,
+  newsletter and Recently viewed there. Preview: `https://excellenttilingservices.com/collections?preview_theme_id=145836933183`.
+- **Same draft: a second bathroom build for variety (owner's request).** The services page now uses a different room from the
+  home page: charcoal Time Stone tile, black PALCO tapware, walnut CLARK vanity, round mirror, freestanding bath, fluted shower
+  screen (Higgsfield stills 5577f8d7 finished, 6a695b4c bare, tall 2f28e16f and 7596d0c6; Seedance 2.5 clips 9dbf8701 wide and
+  b6ac6051 tall, 8 s, 1080p, bare to finished in one clip). Encoded with a keyframe every 3 frames and, unlike the first build,
+  kept in the repo: `theme/assets/ets-bathroom-build2-wide.mp4` (7.8 MB) and `-tall.mp4` (4.2 MB). Files images:
+  `ets-bathroom-build2-1-bare.jpg`, `ets-bathroom-build2-2-finished.jpg`. New story-section setting "The picture is dark"
+  switches the words to white. About 95 Higgsfield credits were left afterwards.
+- **Same draft: builds swapped on the owner's instruction.** The home page (`templates/index.json`) now plays the charcoal build
+  (white words; captions follow that clip's order: tile -> vanity, tapware and bath -> shower screen -> mirror last), and the
+  services page plays the golden build again. The home "Bathroomware" panel uses the charcoal photo.
+- **Same draft: shopping screens (owner: "glassy buttons and all, minimalistic").** A "Shopping screens" block at the end of
+  `assets/ets-minimal.css` restyles, without touching markup: collection and search headings (very large serif title), brand and
+  range chips (glass pills, current one dark glass), product cards (square-cornered photo, lighter text), the product page
+  (serif title, option buttons as glass pills with the chosen one in dark glass, glass quantity control, trade note, delivery
+  list, calculator, pickup row and closure note as frosted panels, glass sticky add-to-cart bar) and the cart (serif title,
+  frosted summary panel). White Horizon section backgrounds become paper. Tried with an injected stylesheet first, then checked
+  at 1440 and 390 wide on /collections/tiles, a product with options, the cart with an item and /search.
+  Owner then found the collection heading too busy (five lines of description and about 25 wrapped chips before any product):
+  the description is clamped to two lines (full text stays in the page) and the chips are one sideways-scrolling row with the
+  current chip first. Heading height on /collections/tiles went from about 600px to 402px, so products show on the first screen.
+  CSS only: the draft's `sections/ets-collection-hero.liquid` differs from the repo copy (7,020 vs 6,876 bytes), so it was not edited.
+- **Menu label, live, 2 Dec 2026 (owner's instruction):** in `main-menu-2026-v3` the Brands entry "Eternity tiles"
+  (MenuItem 548180361279, links to /collections/tiles) is now titled **"DSA"**. Done with `menuUpdate`, which needs the whole
+  item tree resent; every other item was sent back unchanged (same ids and order, no userErrors). This is store data, so it
+  shows on every theme at once: the menu, the collection chips and the departments index.
+- **Same draft: empty cart.** The "Your cart is empty" screen is one glossy glass card (large serif title, log-in line, dark
+  glass "Continue shopping" button with a highlight) on a warm glow, in `assets/ets-minimal.css`.
+- **The owner published "Services page (draft)" (145836933183) on 2 Dec 2026**; it is the live theme, with everything above.
+- **The owner published "Next changes (draft)" (145838506047) on 2 Dec 2026**; it is the live theme, with everything in
+  the "On that draft" entries below.
+- **The owner published "Logo spacing (draft)" (145839587391) on 2 Dec 2026**; it is the live theme.
+- **The owner published "Phone logo spacing (draft)" (145839783999) on 2 Dec 2026**; it is the live theme.
+- **The owner published "Quiet landing (draft)" (145839980607)**; it is the live theme (seen 3 Dec 2026).
+- **Draft waiting to be published: "ETS 2026 – No trade pill (draft)" (id 145854464063)**, a copy of the live theme with
+  the floating "Trade account · company · trade prices shown" pill hidden for logged-in trade customers (owner, 3 Dec:
+  "kinda nicer without it"). One CSS line at the end of `ets-minimal.css`; the markup in `ets-header.liquid` is untouched.
+  Not checked while logged in as a trade customer (no trade login in the session).
+- **Earlier draft, now live: "ETS 2026 – Quiet landing (draft)" (id 145839980607)**, a copy of the live theme plus
+  a home page that opens on the picture alone (owner: "no text, just minimal, as they scroll it shows"). New story-section
+  setting "Start with no words": the first headline, button and haze stay hidden until the visitor scrolls 8px, then rise
+  in; a thin moving line at the bottom hints at scrolling. Without JavaScript or with reduced motion the words show as before.
+  Preview: `https://excellenttilingservices.com/?preview_theme_id=145839980607`. To go live: Online Store -> Themes -> that draft -> Publish.
+- **Earlier draft, now live: "ETS 2026 – Phone logo spacing (draft)" (id 145839783999)**, a copy of the live theme
+  plus the same room after the logo on phones (the logo pill keeps its width; the tools pill is tighter). Preview:
+  `https://excellenttilingservices.com/?preview_theme_id=145839783999`. To go live: Online Store -> Themes -> that draft -> Publish.
+- **Earlier draft, now live: "ETS 2026 – Logo spacing (draft)" (id 145839587391)**, a copy of the live theme plus
+  24px of room to the right of the logo inside its header pill (owner: "that ending s needs some space"). Preview:
+  `https://excellenttilingservices.com/?preview_theme_id=145839587391`. To go live: Online Store -> Themes -> that draft -> Publish.
+- **Earlier draft, now live: "ETS 2026 – Next changes (draft)" (id 145838506047)**, a copy of the live theme plus the
+  trade-prompt change below. Preview: `https://excellenttilingservices.com/?preview_theme_id=145838506047`. To go live:
+  Online Store -> Themes -> "ETS 2026 – Next changes (draft)" -> Publish.
+- **On that draft: cart behaviour (owner: "feels unnatural and weird").** Tapping "Add to cart" did nothing visible: the
+  item was added but no panel opened. `ets-minimal.js` now marks the cart panel to open on every add, and `ets-minimal.css`
+  shrinks the Christmas closure note inside the panel to its one headline so the total and Check out show without scrolling
+  (full wording stays on the product page and top bar). Checked at phone and 1440 widths.
+  Owner then asked for "auto hide": the panel opened by an add closes by itself after 4 seconds unless the customer
+  touches or points at it; a panel the customer opened from the bag icon stays open.
+  The theme now announces cart changes as `shopify:cart:lines-update`, not `cart:update`, so the bag-icon number in
+  `ets-2026.js` had stopped updating after an add; `ets-minimal.js` re-sends `cart:update` so it counts again.
+- **On that draft: slim footer and merged home story (owner: "footers shorter, skinnier, sleeker" and "a merger motion
+  transition" after step 05 / 05).** Footer, CSS only at the end of `ets-minimal.css`: quote line and button on one row,
+  one-row newsletter, tighter link columns (two short columns per list on wide screens), smaller logo and legal strip.
+  Height went from 1,178px to 439px at 1440 wide and from 1,646px to 927px on a phone. A Higgsfield concept image
+  (job 0db49d3c) was made for ideas; the footer itself has no pictures. Home page: the separate "Shop by department"
+  panels section is gone; its four panels (Tiles, Bathroomware, Tools and adhesives, Or let us build it) are now stages
+  6 to 9 of the pinned story, so each photo dissolves in over the last video frame and then into the next.
+  `ets-scroll-story.liquid` has two new stage settings: "Show this stage's own picture" (stages after the clip; the video
+  only covers the stages before them, and the 05 / 05 counter counts only those) and "Opposite word colour" (ink words on
+  a light photo inside a dark story). The Bathroomware stage now uses the golden bathroom photo. Up to 12 stages.
+- **On that draft: footer rebuilt after the concept the owner picked ("i liked this idea", "except keep our logo", keep the
+  social icons).** Replaces the first slim pass in `ets-minimal.css`, still CSS only: italic serif quote line with a small
+  pale "Get a free quote" pill; from 1200px wide the logo/contact/social, Shop (two short columns), Help & services and
+  Showroom columns sit on the left and the sign-up (small capitals line, soft pill field, brass Subscribe) on the right
+  behind a thin brass line; small-capitals legal strip with bar separators. Height at 1440 wide is about 295px
+  (was 1,178px); on a phone about 834px (was 1,646px).
+- **On that draft: "In the range" shows hand-picked products (owner: "the worst show up first, have the nicest range show
+  first").** The row showed the first products of each collection, which for Vanities was four identical ceramic vanity
+  tops. `ets-product-tabs.liquid` tabs have a new "Hand-picked products" list (shown instead of the collection's first
+  products; empty = old behaviour). `templates/index.json` now lists 7 or 8 per tab, one from each range. No collection or
+  sort order was changed in Shopify, so the collection pages themselves still open in their old order.
+- **On that draft: glossy search box (owner: "un glossified low ugly").** The box that opens from the search icon was a flat
+  44px bar and, on pages with the solid header, page text showed through it (blur does not work inside the already-blurred
+  header). Now a 56px solid pill with a highlight, soft shadow, brass focus ring, glossy dark search button and a short
+  drop-in motion; CSS at the end of `ets-minimal.css`.
+- **On that draft: glass header everywhere, search in the header row, menu photo everywhere (owner, 2 Dec).** The floating
+  logo pill and tools pill of the home page are now the header on every page (the solid bar behind them is gone; the
+  header still keeps its place in the page). The search box opens inside the header row: between the two pills from
+  1100px wide, over the row on smaller screens ("see its low"). The photo panel inside the menu was empty on every page
+  but the home page; `ets-minimal.css` now sets the golden bathroom still (a Higgsfield image, Files
+  `ets-bathroom-build-5-finished-golden.jpg`) as the default, and a story section's own "Photo shown inside the menu" still wins.
+- **On that draft: fewer trade prompts (owner: "too many apply for trade buttons, keep only in menu").** `ets-minimal.css` hides
+  the top-bar "Trade account" link, the product page "Builder or tradie? Apply" note, the navy trade band (cart and classic
+  home) and the footer column trade links, each only where the block links to the trade application page. The Menu still has
+  "Trade" and "Apply for a trade account", and `/pages/trade-account` itself is unchanged.
+
 ## Product page tidy: mosaics per sheet, "Why shop with us" removed, FAQ + warranty merged (16–17 Nov 2026, draft theme, waiting to be published)
 
 The 8 Eternity natural stone mosaics (tag `Mosaic`, type Tile, $20.10 each) are priced and sold per sheet in Shopify, but

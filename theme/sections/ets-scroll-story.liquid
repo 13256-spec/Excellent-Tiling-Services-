@@ -1,0 +1,244 @@
+{%- comment -%}
+  Full-screen story panels: one block per panel (image, headline, one button).
+  "Pin and play on scroll" on: the picture stays pinned while the visitor scrolls; if a video file is named, scrolling plays it
+  forwards and backwards (made for a "room being built" clip), otherwise the panel images fade into each other.
+  Off, without JavaScript, with reduced motion or in the theme editor: plain full-screen panels, one under the other.
+  "Hide the big menu" floats only the logo, Menu button and cart over the picture on pages that use this section.
+{%- endcomment -%}
+{%- liquid
+  assign stages = section.blocks.size
+  assign first = section.blocks.first
+  assign counted = 0
+  for block in section.blocks
+    unless block.settings.still
+      assign counted = counted | plus: 1
+    endunless
+  endfor
+-%}
+{%- if first.settings.image != blank -%}
+  <link rel="preload" as="image" fetchpriority="high"
+    href="{{ first.settings.image | image_url: width: 1100 }}"
+    imagesrcset="{{ first.settings.image | image_url: width: 750 }} 750w, {{ first.settings.image | image_url: width: 1100 }} 1100w, {{ first.settings.image | image_url: width: 1500 }} 1500w, {{ first.settings.image | image_url: width: 1920 }} 1920w, {{ first.settings.image | image_url: width: 2400 }} 2400w"
+    imagesizes="100vw">
+{%- endif -%}
+<section class="ets ets-ss{% if section.settings.dark %} ets-ss--dark{% endif %}{% if section.settings.quiet %} ets-ss--quiet{% endif %}" data-ets-ss{% if section.settings.pin %} data-pin{% endif %}{% if section.settings.bare %} data-bare{% endif %} style="--ss-n: {{ stages }}; --ss-len: {{ section.settings.length }};" aria-label="{{ section.settings.label | escape }}">
+  <div class="ets-ss__pin">
+    {%- if section.settings.video_asset != blank -%}
+      <div class="ets-ss__video" aria-hidden="true">
+        <video muted playsinline preload="none" data-wide="{{ section.settings.video_asset | asset_url }}" data-tall="{{ section.settings.video_asset_mobile | default: section.settings.video_asset | asset_url }}"></video>
+      </div>
+    {%- endif -%}
+    {%- for block in section.blocks -%}
+      <div class="ets-ss__stage{% if forloop.first %} is-first is-on{% endif %}{% if block.settings.still %} is-still{% endif %}{% if block.settings.invert %} is-invert{% endif %}" data-stage{% if block.settings.still %} data-still{% endif %} {{ block.shopify_attributes }}>
+        <div class="ets-ss__img">
+          {%- if block.settings.image != blank -%}
+            {%- if forloop.first -%}
+              {{ block.settings.image | image_url: width: 2400 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '750, 1100, 1500, 1920, 2400', sizes: '100vw', alt: block.settings.image.alt | default: block.settings.pictured }}
+            {%- else -%}
+              {{ block.settings.image | image_url: width: 2400 | image_tag: loading: 'lazy', widths: '750, 1100, 1500, 1920, 2400', sizes: '100vw', alt: block.settings.image.alt | default: block.settings.pictured }}
+            {%- endif -%}
+          {%- else -%}
+            {{ 'lifestyle-1' | placeholder_svg_tag }}
+          {%- endif -%}
+        </div>
+        <div class="ets-wrap ets-ss__copy">
+          {%- if section.settings.pin and counted > 1 -%}{%- unless block.settings.still -%}<p class="ets-ss__count" aria-hidden="true">{{ forloop.index | prepend: '0' | slice: -2, 2 }} / {{ counted | prepend: '0' | slice: -2, 2 }}</p>{%- endunless -%}{%- endif -%}
+          {%- if forloop.first and section.index == 1 -%}
+            <h1 class="ets-ss__title">{{ block.settings.heading }}</h1>
+          {%- else -%}
+            <h2 class="ets-ss__title">{{ block.settings.heading }}</h2>
+          {%- endif -%}
+          {%- if block.settings.text != blank -%}<p class="ets-ss__text">{{ block.settings.text | escape }}</p>{%- endif -%}
+          {%- if block.settings.btn_1_label != blank -%}
+            <a class="ets-ss__btn" href="{{ block.settings.btn_1_link | default: routes.all_products_collection_url }}">{{ block.settings.btn_1_label | escape }}<span aria-hidden="true"> →</span></a>
+          {%- endif -%}
+          {%- if block.settings.pictured != blank -%}<p class="ets-ss__pictured">Pictured: {{ block.settings.pictured | escape }}</p>{%- endif -%}
+        </div>
+      </div>
+    {%- endfor -%}
+    {%- if section.settings.quiet -%}<span class="ets-ss__cue" aria-hidden="true"></span>{%- endif -%}
+    <div class="ets-ss__rail" aria-hidden="true"><i data-rail></i></div>
+  </div>
+</section>
+
+<style>
+  .ets-ss { position: relative; background: var(--ets-bg-2, #eeeae2); color: var(--ets-ink, #15213a); }
+  /* Plain layout: one full-screen panel per block. */
+  .ets-ss__stage { position: relative; display: flex; align-items: flex-end; min-height: 100vh; min-height: 100svh; overflow: hidden; isolation: isolate; }
+  .ets-ss__img, .ets-ss__video { position: absolute; inset: 0; z-index: -1; }
+  .ets-ss__img img, .ets-ss__img svg, .ets-ss__video video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ets-ss__video { display: none; }
+  /* Words sit straight on the picture: a soft light haze low on the left keeps them readable without a box. */
+  .ets-ss__stage::after { content: ""; position: absolute; inset: 40% 0 0 0; z-index: -1; pointer-events: none;
+    background: radial-gradient(120% 100% at 0% 100%, rgba(250, 246, 238, .78) 0%, rgba(250, 246, 238, .35) 38%, rgba(250, 246, 238, 0) 68%); }
+  .ets-ss__copy { position: relative; width: 100%; padding-block: 40px clamp(36px, 8vh, 88px); }
+  .ets-ss__count { margin: 0 0 14px; font: 600 12px/1 var(--ets-sans); letter-spacing: .14em; color: var(--ets-ink-soft, #3a4556); }
+  .ets-ss__title { margin: 0; max-width: 14ch; font: 400 clamp(40px, 6vw, 92px)/.98 var(--ets-serif); letter-spacing: -.02em; color: var(--ets-ink, #15213a); text-wrap: balance; }
+  .ets-ss__title em { font-style: italic; color: inherit; }   /* brass disappears on warm photos */
+  .ets-ss__text { margin: 16px 0 0; max-width: 40ch; font-size: clamp(15px, 1.15vw, 17px); line-height: 1.55; color: var(--ets-ink-soft, #3a4556); }
+  .ets-ss a.ets-ss__btn { display: inline-flex; align-items: center; gap: 8px; margin-top: 26px; min-height: 52px; padding: 0 28px; border-radius: 999px;
+    background: rgba(255, 255, 255, .5); color: #15213a; font: 700 15px/1 var(--ets-sans); text-decoration: none;
+    transition: background-color .2s var(--ets-ease-out), transform .12s var(--ets-ease-out); }   /* glass finish: assets/ets-minimal.css */
+  .ets-ss__btn:focus-visible { outline: 2px solid #9c7744; outline-offset: 3px; }
+  .ets-ss__pictured { margin: 16px 0 0; font-size: 12px; color: var(--ets-ink-soft, #3a4556); }
+  .ets-ss__rail { display: none; }
+  /* Dark pictures: white words and a dark haze instead of ink words on a light haze. */
+  .ets-ss--dark .ets-ss__title, .ets-ss--dark .ets-ss__text, .ets-ss--dark .ets-ss__count, .ets-ss--dark .ets-ss__pictured { color: #fff; }
+  .ets-ss--dark .ets-ss__text { color: rgba(255, 255, 255, .86); }
+  .ets-ss--dark .ets-ss__stage::after { background: radial-gradient(120% 100% at 0% 100%, rgba(10, 14, 22, .72) 0%, rgba(10, 14, 22, .32) 40%, rgba(10, 14, 22, 0) 70%); }
+  .ets-ss--dark.is-live .ets-ss__rail { background: rgba(255, 255, 255, .18); }
+  .ets-ss--dark.is-live .ets-ss__rail i { background: #fff; }
+  @media (max-width: 749px) { .ets-ss--dark .ets-ss__stage::after { background: linear-gradient(0deg, rgba(10, 14, 22, 0) 0%, rgba(10, 14, 22, .7) 60%); } }
+  /* A light photo inside a dark story: back to ink words on the light haze. */
+  .ets-ss--dark .is-invert .ets-ss__title, .ets-ss--dark .is-invert .ets-ss__count, .ets-ss--dark .is-invert .ets-ss__pictured { color: var(--ets-ink, #15213a); }
+  .ets-ss--dark .is-invert .ets-ss__text { color: var(--ets-ink-soft, #3a4556); }
+  .ets-ss--dark .ets-ss__stage.is-invert::after { background: radial-gradient(120% 100% at 0% 100%, rgba(250, 246, 238, .78) 0%, rgba(250, 246, 238, .35) 38%, rgba(250, 246, 238, 0) 68%); }
+  @media (max-width: 749px) { .ets-ss--dark .ets-ss__stage.is-invert::after { background: linear-gradient(0deg, rgba(250, 246, 238, 0) 0%, rgba(250, 246, 238, .8) 55%); } }
+
+  /* Pinned layout: switched on by the script below. --ss-top is the height of a sticky header (0 when the big menu is hidden). */
+  .ets-ss.is-live { height: calc(100vh + var(--ss-n) * var(--ss-len) * 1vh); }
+  .ets-ss.is-live .ets-ss__pin { position: sticky; top: var(--ss-top, 0px); height: calc(100vh - var(--ss-top, 0px)); height: calc(100svh - var(--ss-top, 0px)); overflow: hidden; }
+  .ets-ss.is-live .ets-ss__stage { position: absolute; inset: 0; min-height: 0; isolation: auto; overflow: visible; pointer-events: none; }
+  .ets-ss.is-live .ets-ss__stage::after { z-index: 1; opacity: 0; }
+  .ets-ss.is-live .ets-ss__stage.is-first::after { opacity: 1; }
+  .ets-ss.is-live .ets-ss__img { z-index: 0; opacity: var(--o, 0); transform: scale(calc(1.06 - var(--o, 0) * .06)); will-change: opacity, transform; }
+  .ets-ss.is-live .ets-ss__stage.is-first .ets-ss__img { opacity: 1; transform: none; }
+  .ets-ss.is-live .ets-ss__copy { z-index: 2; opacity: 0; transform: translateY(26px); visibility: hidden;
+    transition: opacity .18s var(--ets-ease-out), transform .18s var(--ets-ease-out), visibility 0s .18s; }
+  .ets-ss.is-live .ets-ss__stage.is-on { pointer-events: auto; }
+  .ets-ss.is-live .ets-ss__stage.is-on .ets-ss__copy { opacity: 1; transform: none; visibility: visible;
+    transition: opacity .55s var(--ets-ease-out) .1s, transform .55s var(--ets-ease-out) .1s, visibility 0s; }
+  /* Quiet start: only the picture until the visitor scrolls; then the first words rise in. A thin line hints at scrolling. */
+  .ets-ss__cue { display: none; }
+  .ets-ss--quiet.is-live .ets-ss__stage::after { transition: opacity .5s var(--ets-ease-out); }
+  .ets-ss--quiet.is-live:not(.is-started) .ets-ss__stage.is-first::after { opacity: 0; }
+  .ets-ss--quiet.is-live:not(.is-started) .ets-ss__stage.is-on .ets-ss__copy { opacity: 0; transform: translateY(26px); visibility: hidden; }
+  .ets-ss--quiet.is-live .ets-ss__cue { display: block; position: absolute; z-index: 3; left: 50%; bottom: 26px; width: 1px; height: 46px; overflow: hidden; background: rgba(255, 255, 255, .28); transition: opacity .3s var(--ets-ease-out); }
+  .ets-ss--quiet.is-live .ets-ss__cue::after { content: ""; position: absolute; inset: 0; background: #fff; animation: ets-ss-cue 1.8s cubic-bezier(.6, 0, .2, 1) infinite; }
+  .ets-ss--quiet.is-live:not(.ets-ss--dark) .ets-ss__cue { background: rgba(21, 33, 58, .2); }
+  .ets-ss--quiet.is-live:not(.ets-ss--dark) .ets-ss__cue::after { background: #15213a; }
+  .ets-ss--quiet.is-live.is-started .ets-ss__cue { opacity: 0; }
+  @keyframes ets-ss-cue { 0% { transform: translateY(-100%); } 60%, 100% { transform: translateY(100%); } }
+  .ets-ss.is-live.has-video .ets-ss__video { display: block; z-index: 0; }
+  .ets-ss.is-live.has-video .ets-ss__stage:not(.is-still) .ets-ss__img { display: none; }
+  /* "Own picture" stages after the clip: their photo dissolves in over the last video frame, with its own haze. */
+  .ets-ss.is-live .ets-ss__stage.is-still .ets-ss__img { z-index: 1; }
+  .ets-ss.is-live .ets-ss__stage.is-still::after { opacity: var(--o, 0); }
+  .ets-ss.is-live .ets-ss__rail { display: block; position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(21, 33, 58, .1); }
+  .ets-ss.is-live .ets-ss__rail i { display: block; height: 100%; background: #15213a; transform-origin: 0 50%; transform: scaleX(var(--p, 0)); }
+  @media (min-width: 750px) {
+    .ets-ss__copy.ets-wrap { padding-left: calc(var(--ets-gutter) + 44px); }   /* clears the floating app buttons on the left edge */
+  }
+  @media (max-width: 749px) {
+    /* Phones: words go at the top, over the plain ceiling of the tall clip, clear of the chat and app buttons at the bottom. */
+    .ets-ss__stage { align-items: flex-start; }
+    .ets-ss__stage::after { inset: 0 0 52% 0; background: linear-gradient(0deg, rgba(250, 246, 238, 0) 0%, rgba(250, 246, 238, .8) 55%); }
+    .ets-ss__copy { padding-block: 128px 0; }
+    .ets-ss__title { font-size: clamp(36px, 10.5vw, 46px); }
+    .ets-ss a.ets-ss__btn { min-height: 48px; padding: 0 22px; margin-top: 18px; }
+  }
+</style>
+{%- if section.settings.quiet_footer -%}
+<style>footer .ets-ftr__cta, footer .ets-ftr__news, footer .ets-rv { display: none !important; }</style>
+{%- endif -%}
+{%- if section.settings.bare -%}
+{%- if section.settings.menu_image != blank -%}<style>:root { --ets-menu-img: url("{{ section.settings.menu_image | image_url: width: 1200 }}"); }</style>{%- endif -%}
+<style>
+  /* On this page the slim header (assets/ets-minimal.css) floats over the picture as two glass pills. */
+  #header-group { position: fixed; top: 0 !important; left: 0; right: 0; pointer-events: none; }   /* the theme parks it at -38px to tuck the notice bar away */
+  #header-group .ets-topbar, #header-group .ets-hdr__bar > *, #header-group .ets-drawer, #header-group .ets-scrim { pointer-events: auto; }
+  html body #header-group .ets-hdr { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
+  html body #header-group .ets-hdr__brand, html body #header-group .ets-tools { padding: 6px 12px; border-radius: 999px; background: var(--ets-glass-light);
+    -webkit-backdrop-filter: var(--ets-glass-blur); backdrop-filter: var(--ets-glass-blur); box-shadow: var(--ets-glass-light-edge); }
+  html.ets-ss-scrolled #header-group .ets-topbar { display: none; }
+</style>
+{%- endif -%}
+
+<script>
+  (function () {
+    var root = document.currentScript.parentElement.querySelector('[data-ets-ss]');
+    if (!root || !root.hasAttribute('data-pin') || matchMedia('(prefers-reduced-motion: reduce)').matches || (window.Shopify && Shopify.designMode)) return;
+    var stages = [].slice.call(root.querySelectorAll('[data-stage]')), n = stages.length;
+    if (n < 2) return;
+    var nv = stages.filter(function (s) { return !s.hasAttribute('data-still'); }).length || n;   // stages the clip covers; "own picture" stages follow it
+    var video = root.querySelector('.ets-ss__video video'), on = 0, ticking = false;
+    root.classList.add('is-live');
+    if (video) {
+      // ponytail: scrubbing currentTime needs a clip encoded with every frame a keyframe; switch to a canvas frame sequence if it stutters on phones
+      video.src = video.getAttribute(innerWidth < innerHeight ? 'data-tall' : 'data-wide');   // tall clip for phones held upright
+      video.preload = 'auto';
+      video.addEventListener('loadeddata', function () { root.classList.add('has-video'); draw(); }, { once: true });
+      video.load();
+      // iPhones only load frames once play() has been called. Stop it straight away and put it back on the frame
+      // the scroll position asks for, or the phone plays the clip through and rests on the last frame.
+      var hold = function () { video.pause(); draw(); };
+      video.addEventListener('playing', hold);
+      video.addEventListener('ended', hold);
+      var pr = video.play();
+      if (pr && pr.then) pr.then(hold).catch(function () {});
+    }
+    function clamp(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+    var bare = root.hasAttribute('data-bare'), head = bare ? null : document.getElementById('header-group'), top = -1, was = null;
+    function draw() {
+      ticking = false;
+      var hb = head ? Math.max(0, Math.round(head.getBoundingClientRect().bottom)) : 0;   // sticky header: pin the picture just under it
+      if (hb !== top) { top = hb; root.style.setProperty('--ss-top', hb + 'px'); }
+      var r = root.getBoundingClientRect(), span = r.height - innerHeight;
+      var p = span > 0 ? clamp((top - r.top) / span) : 0, t = p * (n - 1);
+      if (bare && (r.top < -8) !== was) { was = r.top < -8; document.documentElement.classList.toggle('ets-ss-scrolled', was); }   // tuck the top notice bar away once scrolling starts
+      root.classList.toggle('is-started', r.top < top - 8);   // "quiet start" shows the first words from here
+      root.style.setProperty('--p', p.toFixed(4));
+      for (var i = 1; i < n; i++) {                       // stage i fades in over the second half of the step before it
+        var o = clamp((t - (i - 1) - (stages[i].hasAttribute('data-still') ? .12 : .35)) / .5);   // own-picture stages start sooner, so the picture is mostly in when the words change
+        stages[i].style.setProperty('--o', (o * o * (3 - 2 * o)).toFixed(3));
+      }
+      var now = Math.min(n - 1, Math.round(t + .05));
+      if (now !== on) { stages[on].classList.remove('is-on'); stages[now].classList.add('is-on'); on = now; }
+      if (video && video.duration) { try { video.currentTime = (nv > 1 ? clamp(t / (nv - 1)) : p) * (video.duration - .05); } catch (e) {} }
+    }
+    function req() { if (!ticking) { ticking = true; requestAnimationFrame(draw); } }
+    document.addEventListener('scroll', req, { passive: true, capture: true });   // capture: on desktop the theme scrolls .page-wrapper, not the window
+    addEventListener('resize', req);
+    draw();
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "ETS story panels",
+  "tag": "div",
+  "class": "ets-ss-section",
+  "settings": [
+    { "type": "text", "id": "label", "label": "Name read out by screen readers", "default": "How a bathroom comes together" },
+    { "type": "text", "id": "video_asset", "label": "Scroll video (wide screens)", "info": "File name of an MP4 in the theme's assets folder, saved with a keyframe every few frames so it follows the scroll smoothly." },
+    { "type": "text", "id": "video_asset_mobile", "label": "Scroll video (phones, tall)", "info": "A 9:16 version of the same clip. Leave empty to use the wide one." },
+    { "type": "checkbox", "id": "pin", "label": "Pin and play on scroll", "default": true, "info": "Off: plain full-screen panels, one under the other." },
+    { "type": "checkbox", "id": "bare", "label": "Hide the big menu on this page", "default": false, "info": "Only the logo, Menu button and cart float over the picture. Search and the menu links stay in the Menu drawer." },
+    { "type": "checkbox", "id": "dark", "label": "The picture is dark", "default": false, "info": "Switches the words to white." },
+    { "type": "checkbox", "id": "quiet", "label": "Start with no words", "default": false, "info": "With \"Pin and play on scroll\": the page opens on the picture alone and the first words appear when the visitor starts to scroll." },
+    { "type": "checkbox", "id": "quiet_footer", "label": "Quiet footer on this page", "default": false, "info": "Hides the footer's big quote line, the newsletter sign-up and Recently viewed on pages that use this section." },
+    { "type": "image_picker", "id": "menu_image", "label": "Photo shown inside the menu", "info": "Used with \"Hide the big menu\". Shown beside the menu links on wide screens." },
+    { "type": "range", "id": "length", "label": "Scroll distance per stage", "min": 50, "max": 150, "step": 10, "unit": "%", "default": 90, "info": "Percent of the screen height. Shorter gets visitors to the products sooner." }
+  ],
+  "blocks": [
+    {
+      "type": "stage",
+      "name": "Stage",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image (landscape works best)" },
+        { "type": "text", "id": "pictured", "label": "Pictured product" },
+        { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Start with the tile." },
+        { "type": "textarea", "id": "text", "label": "Text" },
+        { "type": "text", "id": "btn_1_label", "label": "Button label", "default": "Shop tiles" },
+        { "type": "url", "id": "btn_1_link", "label": "Button link" },
+        { "type": "checkbox", "id": "still", "label": "Show this stage's own picture", "default": false, "info": "For stages after the scroll video: the picture dissolves in over the last frame. Put these stages last." },
+        { "type": "checkbox", "id": "invert", "label": "Opposite word colour on this stage", "default": false, "info": "For a light picture inside a dark story." }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    { "name": "ETS scroll story", "blocks": [ { "type": "stage" }, { "type": "stage" }, { "type": "stage" } ] }
+  ]
+}
+{% endschema %}

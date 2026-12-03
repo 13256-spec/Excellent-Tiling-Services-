@@ -1,33 +1,75 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "sections": {
-    "hero": {
-      "type": "ets-page-hero",
+    "departments": {
+      "type": "ets-departments",
       "settings": {
-        "eyebrow": "Shop",
+        "menu": "main-menu-2026-v3",
         "heading": "All <em>departments</em>",
-        "text": "Tiles, vanities, basins, tapware, baths, toilets, mirrors and accessories — everything for the bathroom, kitchen and laundry.",
-        "show_crumbs": true,
-        "show_chips": false
-      }
-    },
-    "directory": {
-      "type": "ets-directory",
-      "settings": {
-        "menu": "main-menu-2026-v3"
-      }
+        "text": "Tiles, vanities, basins, tapware, baths, toilets, mirrors and tiling supplies. Everything for the bathroom, kitchen and laundry."
+      },
+      "blocks": {
+        "p1": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/ets-dept-tiles.jpg"
+          }
+        },
+        "p2": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/ets-dept-vanities.jpg"
+          }
+        },
+        "p3": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/ets-dept-tapware.jpg"
+          }
+        },
+        "p4": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/ets-dept-baths.jpg"
+          }
+        },
+        "p5": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/ets-dept-mirrors.jpg"
+          }
+        },
+        "p6": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/ets-dept-adhesives.jpg"
+          }
+        },
+        "p7": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/ets-home-tools-golden.jpg"
+          }
+        },
+        "p8": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/ets-bathroom-build-5-finished-golden.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "p5",
+        "p6",
+        "p7",
+        "p8"
+      ]
     }
   },
   "order": [
-    "hero",
-    "directory"
+    "departments"
   ]
 }

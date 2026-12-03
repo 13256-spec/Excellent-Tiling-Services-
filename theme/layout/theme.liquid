@@ -55,6 +55,9 @@
     {{ 'ets-refine.css' | asset_url | stylesheet_tag }}
     {{ 'ets-premium.css' | asset_url | stylesheet_tag }}
     <script src="{{ 'ets-2026.js' | asset_url }}" defer></script>
+    {%- comment -%} Minimal look (Dec 2026): slim header, full-screen menu, paper footer, glass buttons. Remove these two lines to go back. {%- endcomment -%}
+    {{ 'ets-minimal.css' | asset_url | stylesheet_tag }}
+    <script src="{{ 'ets-minimal.js' | asset_url }}" defer></script>
 
     {% if request.design_mode %}
       {%- render 'theme-editor' -%}
